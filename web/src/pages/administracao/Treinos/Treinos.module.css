@@ -1,0 +1,223 @@
+/* ==========================================================================
+   FITID — Treinos
+   Visual escuro, detalhes em azul e layout responsivo
+   ========================================================================== */
+
+.search {
+  width: min(520px, 100%);
+  min-width: 0;
+  padding: 12px 15px;
+  color: var(--color-text, #f4f4f8);
+  background: #111119;
+  border: 1px solid #30303e;
+  border-radius: 12px;
+  outline: none;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.search::placeholder {
+  color: #777786;
+}
+
+.search:focus {
+  border-color: #5146ff;
+  box-shadow: 0 0 0 3px rgb(81 70 255 / 16%);
+}
+
+/* Cartão de cada plano de treino */
+.planCard {
+  position: relative;
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+  padding: 22px;
+  overflow: hidden;
+  background: linear-gradient(145deg, #171720 0%, #111117 100%);
+  border: 1px solid #2c2c39;
+  border-radius: 16px;
+  box-shadow: 0 10px 28px rgb(0 0 0 / 14%);
+  transition: border-color 180ms ease, transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.planCard::before {
+  position: absolute;
+  top: 0;
+  left: 22px;
+  width: 44px;
+  height: 3px;
+  content: "";
+  background: #5146ff;
+  border-radius: 0 0 4px 4px;
+}
+
+.planCard:hover {
+  border-color: #41415a;
+  box-shadow: 0 14px 32px rgb(0 0 0 / 22%);
+  transform: translateY(-2px);
+}
+
+/* Cabeçalho com nome, aluno e ações */
+.planHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  min-width: 0;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #2b2b37;
+}
+
+.planHeader > div:first-child {
+  min-width: 0;
+}
+
+.planHeader h2 {
+  margin: 0 0 8px;
+  color: #f5f5fa;
+  font-size: 1.15rem;
+  font-weight: 750;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.muted {
+  margin: 0;
+  color: #9292a4;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+/* Lista de exercícios do plano */
+.exList {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+
+.exItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-width: 0;
+  padding: 15px 16px;
+  color: #e7e7ef;
+  background: #0d0d14;
+  border: 1px solid #292936;
+  border-radius: 12px;
+  transition: border-color 180ms ease, background 180ms ease;
+}
+
+.exItem:hover {
+  background: #12121b;
+  border-color: #3a3a50;
+}
+
+.exItem > div:first-child {
+  min-width: 0;
+}
+
+.exItem strong {
+  display: inline-block;
+  margin-bottom: 5px;
+  color: #f3f3f8;
+  font-size: 0.94rem;
+  font-weight: 650;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.exItem .muted {
+  font-size: 0.82rem;
+}
+
+/* Mantém as ações alinhadas mesmo quando há vários botões */
+.planHeader .actions,
+.exItem .actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* Mensagens de listas vazias */
+.planCard .empty-state,
+.exList .empty-state {
+  padding: 20px 16px;
+  color: #9292a4;
+  text-align: center;
+  background: #0d0d14;
+  border: 1px dashed #343443;
+  border-radius: 12px;
+  font-size: 0.9rem;
+}
+
+/* Busca e cabeçalho da página */
+@media (max-width: 760px) {
+  .search {
+    width: 100%;
+    max-width: none;
+  }
+
+  .planCard {
+    padding: 20px;
+  }
+
+  .planHeader {
+    gap: 14px;
+  }
+}
+
+/* Layout compacto para celulares */
+@media (max-width: 560px) {
+  .planCard {
+    gap: 16px;
+    padding: 18px 14px;
+    border-radius: 14px;
+  }
+
+  .planCard::before {
+    left: 14px;
+  }
+
+  .planHeader {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    padding-bottom: 16px;
+  }
+
+  .planHeader .actions {
+    justify-content: flex-start;
+  }
+
+  .exItem {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 13px;
+    padding: 14px 12px;
+  }
+
+  .exItem .actions {
+    justify-content: flex-start;
+    padding-top: 12px;
+    border-top: 1px solid #292936;
+  }
+}
+
+/* Acessibilidade: respeita a preferência por menos animações */
+@media (prefers-reduced-motion: reduce) {
+  .search,
+  .planCard,
+  .exItem {
+    transition: none;
+  }
+
+  .planCard:hover {
+    transform: none;
+  }
+}

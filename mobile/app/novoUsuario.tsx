@@ -22,7 +22,7 @@ export default function NovoUsuario() {
       setEnviando(true);
       await criarAutenticacaoUsuario(nome, email, senha);
       await deslogar();
-      Alert.alert('Conta criada', 'Usuário criado no Firebase Authentication. Agora faça o login.', [
+      Alert.alert('Conta criada', 'Sua conta foi criada. Agora é só entrar com seu e-mail e senha.', [
         { text: 'OK', onPress: () => router.replace('/') }
       ]);
     } catch (erro) {
@@ -35,8 +35,8 @@ export default function NovoUsuario() {
   return (
     <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={styles.pagina}>
       <Cabecalho titulo="Nova conta" mostrarVoltar />
-      <Text style={styles.titulo}>Criar acesso</Text>
-      <Text style={styles.texto}>Cadastro simples usando e-mail e senha no Firebase Authentication.</Text>
+      <Text style={styles.titulo}>Criar conta</Text>
+      <Text style={styles.texto}>Preencha seus dados para começar a usar o aplicativo.</Text>
       <TextInput value={nome} onChangeText={setNome} placeholder="Nome" placeholderTextColor={Cores.textoSecundario} style={styles.input} />
       <TextInput value={email} onChangeText={setEmail} placeholder="E-mail" placeholderTextColor={Cores.textoSecundario} keyboardType="email-address" autoCapitalize="none" style={styles.input} />
       <TextInput value={senha} onChangeText={setSenha} placeholder="Senha" placeholderTextColor={Cores.textoSecundario} secureTextEntry style={styles.input} />

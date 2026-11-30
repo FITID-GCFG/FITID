@@ -1,0 +1,291 @@
+/* ==========================================================================
+   FITID: Painel Geral do admin (Dashboard.module.css)
+   Depende dos tokens definidos no CSS global (:root)
+   ========================================================================== */
+
+.page {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--space-5);
+  padding-bottom: var(--space-5);
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* ---------- Faixa de indicadores ---------- */
+
+/* Os 4 StatCard viram uma barra única; o fio entre eles vem do gap de 1px */
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-border);
+}
+
+.kpis.kpis > * {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: var(--color-panel);
+}
+
+/* ---------- Ocupação dos aparelhos ---------- */
+
+.ocupacao {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-panel);
+}
+
+.ocupacaoHead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-2) var(--space-4);
+}
+
+.ocupacaoHead strong {
+  font-size: 0.95rem;
+}
+
+.ocupacaoHead span {
+  color: var(--color-muted);
+  font-size: 0.88rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.barra {
+  display: flex;
+  height: 10px;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-bg-soft);
+}
+
+.barraOcupado {
+  background: var(--color-primary-light);
+}
+
+.barraLivre {
+  background: var(--color-primary);
+}
+
+.legenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  color: var(--color-muted);
+  font-size: 0.82rem;
+}
+
+.legenda span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.ponto {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.pontoOcupado {
+  background: var(--color-primary-light);
+}
+
+.pontoLivre {
+  background: var(--color-primary);
+}
+
+/* ---------- Corpo em duas colunas ---------- */
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.painel {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-panel);
+  box-shadow: var(--shadow-card);
+}
+
+.painelHead {
+  padding: var(--space-5);
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-panel-raised);
+}
+
+.painelHead h2 {
+  margin: 0 0 var(--space-1);
+  font-size: 1.2rem;
+  letter-spacing: -0.02em;
+}
+
+.painelHead p {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.92rem;
+}
+
+.vazio {
+  padding: var(--space-5);
+}
+
+/* ---------- Histórico: feed denso, uma linha por execução ---------- */
+
+.feedItem {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  transition: background-color 0.15s ease;
+}
+
+.feedItem + .feedItem {
+  border-top: 1px solid var(--color-border);
+}
+
+.feedItem:hover {
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.feedMain {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.feedMain strong {
+  overflow-wrap: anywhere;
+}
+
+.feedMain span {
+  color: var(--color-muted);
+  font-size: 0.88rem;
+}
+
+.feedData {
+  color: var(--color-text-soft);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ---------- Indicadores ---------- */
+
+.destaque {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-4) var(--space-5);
+}
+
+.destaque + .destaque {
+  border-top: 1px solid var(--color-border);
+}
+
+.destaqueLabel {
+  color: var(--color-muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.destaqueValor {
+  font-size: 1.4rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+}
+
+.subtitulo {
+  padding: var(--space-3) var(--space-5);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-bg-soft);
+  color: var(--color-muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.usoItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-5);
+  color: var(--color-text-soft);
+}
+
+.usoItem + .usoItem {
+  border-top: 1px solid var(--color-border);
+}
+
+.usoItem span {
+  color: var(--color-muted);
+  font-size: 0.88rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ---------- Responsivo ---------- */
+
+@media (max-width: 920px) {
+  .kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .topo {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+  }
+
+  .painelHead,
+  .feedItem,
+  .destaque,
+  .usoItem,
+  .subtitulo {
+    padding-left: var(--space-4);
+    padding-right: var(--space-4);
+  }
+
+  .feedItem {
+    grid-template-columns: 1fr;
+    gap: var(--space-1);
+  }
+
+  .ocupacao {
+    padding: var(--space-4);
+  }
+}

@@ -1,0 +1,35 @@
+REGISTRO HISTÓRICO — NÃO EXECUTAR NA VERSÃO DE ENTREGA.
+Os arquivos citados foram reorganizados em 29/11/2026.
+
+FITID — PATCH VISUAL DA FEIRA — 29/10/2026
+
+Uso recomendado hoje:
+1. Feche o servidor Vite se estiver aberto.
+2. Faça uma cópia da pasta atual do projeto.
+3. Extraia este ZIP na RAIZ do projeto FITID atual e permita substituir os arquivos.
+4. O patch altera somente web/src; não toca em .env, .env.local, config.h, backend, banco ou firmware.
+5. Abra web e execute: npm run check
+6. Depois: npm run dev
+7. Faça login e uma navegação rápida antes da feira.
+
+Arquivos incluídos:
+web/src/styles/global.css
+web/src/layouts/AdminLayout/AdminLayout.module.css
+web/src/components/StatCard/StatCard.tsx
+web/src/components/StatCard/StatCard.module.css
+web/src/components/ModalMensagem/ModalMensagem.module.css
+web/src/components/ModalMensagem/ModalMensagem.tsx
+web/src/pages/CadastroAcademia/AuthPages.module.css
+web/src/pages/AlunoPerfil/AlunoPerfil.module.css
+web/src/pages/AlunoPerfil/AlunoPerfil.tsx
+web/src/pages/Dashboard/Dashboard.module.css
+web/src/pages/Dashboard/Dashboard.tsx
+web/src/pages/Sobre/Sobre.module.css
+web/src/pages/Sobre/Sobre.tsx
+web/src/pages/Home/Home.module.css
+web/src/pages/Home/Home.tsx
+web/src/pages/Publico/Publico.module.css
+web/src/pages/Simulador/Simulador.tsx
+web/src/pages/Simulador/Simulador.module.css
+web/src/pages/Treinos/Treinos.module.css
+web/src/pages/Login/AuthPages.module.css

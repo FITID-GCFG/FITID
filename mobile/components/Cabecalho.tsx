@@ -1,6 +1,6 @@
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import { router } from 'expo-router';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Alert, Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Cores } from '../constants/Cores';
 import { Fontes } from '../constants/Fontes';
@@ -20,8 +20,12 @@ export function Cabecalho({
   const { deslogar } = useAutenticacao();
 
   async function sair() {
-    await deslogar();
-    router.replace('/');
+    try {
+      await deslogar();
+      router.replace('/');
+    } catch {
+      Alert.alert('Não foi possível sair', 'Confira sua conexão e tente novamente.');
+    }
   }
 
   return (

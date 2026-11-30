@@ -1,26 +1,92 @@
+/* ==========================================================================
+   FITID — Cartão de estatística
+   ========================================================================== */
+
 .card {
+  position: relative;
+  min-width: 0;
   padding: 22px;
-  border-radius: var(--radius-lg);
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
+  overflow: hidden;
+  border: 1px solid var(--color-border, #292936);
+  border-radius: var(--radius-lg, 14px);
+  background: linear-gradient(145deg, #14141d 0%, #0e0e15 100%);
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
-.label {
-  margin: 0 0 12px;
-  color: var(--color-muted);
-  font-weight: 700;
-  font-size: 0.9rem;
+.card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(81, 70, 255, 0.42);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
 }
+
+/* Pequeno detalhe com a cor principal da marca */
+
+.indicator {
+  width: 34px;
+  height: 4px;
+  margin-bottom: 20px;
+  border-radius: 999px;
+  background: #5146ff;
+}
+
+/* Nome da métrica */
+
+.label {
+  margin: 0 0 10px;
+  color: var(--color-muted, #9696aa);
+  font-size: 0.86rem;
+  font-weight: 650;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* Valor em destaque */
 
 .value {
   margin: 0;
-  font-size: 2.35rem;
-  font-weight: 900;
-  letter-spacing: -0.05em;
+  color: var(--color-text, #f5f5f7);
+  font-size: clamp(1.8rem, 2.6vw, 2.4rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.055em;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
 }
 
+/* Informação complementar */
+
 .hint {
-  margin: 10px 0 0;
-  color: var(--color-muted);
-  font-size: 0.9rem;
+  margin: 12px 0 0;
+  color: #89899e;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 560px) {
+  .card {
+    padding: 18px;
+    border-radius: 12px;
+  }
+
+  .indicator {
+    margin-bottom: 16px;
+  }
+
+  .value {
+    font-size: clamp(1.65rem, 7vw, 2.1rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+
+  .card:hover {
+    transform: none;
+  }
 }

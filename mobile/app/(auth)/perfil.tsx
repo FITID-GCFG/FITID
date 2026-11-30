@@ -13,15 +13,15 @@ export default function Perfil() {
       <Cabecalho titulo="Meu perfil" mostrarVoltar />
       <View style={styles.conteudo}>
         <View style={styles.avatar}><MaterialCommunityIcons name="account" size={44} color={Cores.branco} /></View>
-        <Text style={styles.nome}>{usuario?.displayName || 'Aluno FITID'}</Text>
+        <Text style={styles.nome}>{usuario?.displayName || 'Usuário FITID'}</Text>
         <Text style={styles.email}>{usuario?.email || 'E-mail não informado'}</Text>
 
         <View style={styles.card}>
-          <Text style={styles.rotulo}>Status da autenticação</Text>
-          <Text style={styles.valor}>Conta autenticada pelo Firebase</Text>
+          <Text style={styles.rotulo}>Status da conta</Text>
+          <Text style={styles.valor}>Você está conectado</Text>
           <Text style={styles.rotulo}>E-mail verificado</Text>
           <Text style={styles.valor}>{usuario?.emailVerified ? 'Sim' : 'Ainda não'}</Text>
-          <Text style={styles.rotulo}>Identificador do usuário</Text>
+          <Text style={styles.rotulo}>Código da sua conta</Text>
           <Text selectable style={styles.uid}>{usuario?.uid}</Text>
         </View>
       </View>

@@ -1,0 +1,763 @@
+/* ==========================================================================
+   FITID — Página Sobre
+   Identidade visual escura com detalhes azuis
+   ========================================================================== */
+
+.page {
+  --sobre-blue: #5146ff;
+  --sobre-blue-light: #817aff;
+  --sobre-bg: #101018;
+  --sobre-border: #2b2b39;
+  --sobre-text: #f4f4fa;
+  --sobre-muted: #9999ab;
+
+  gap: 28px;
+  min-width: 0;
+}
+
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 9px;
+  color: var(--sobre-blue-light);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  line-height: 1.5;
+}
+
+/* Apresentação principal */
+.hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(260px, 0.75fr);
+  gap: 24px;
+  min-width: 0;
+  padding: clamp(24px, 4vw, 42px);
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 85% 15%, rgb(81 70 255 / 15%), transparent 42%),
+    linear-gradient(135deg, #191925 0%, #101018 70%);
+  border: 1px solid #303044;
+  border-radius: 20px;
+  box-shadow: 0 18px 48px rgb(0 0 0 / 18%);
+}
+
+.heroContent {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.heroTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 11px;
+  color: #c1bdff;
+  background: rgb(81 70 255 / 11%);
+  border: 1px solid rgb(129 122 255 / 24%);
+  border-radius: 7px;
+  font-size: 0.67rem;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+}
+
+.statusDot {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  background: #817aff;
+  border-radius: 50%;
+  box-shadow: 0 0 12px rgb(129 122 255 / 60%);
+}
+
+.heroContent h2 {
+  max-width: 650px;
+  margin: 24px 0 16px;
+  color: var(--sobre-text);
+  font-size: clamp(1.8rem, 3.5vw, 2.7rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1.15;
+}
+
+.heroContent > p {
+  max-width: 660px;
+  margin: 0;
+  color: #aaaaba;
+  font-size: 0.96rem;
+  line-height: 1.85;
+}
+
+.heroFooter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  width: 100%;
+  margin-top: 30px;
+  padding-top: 22px;
+  border-top: 1px solid #30303e;
+}
+
+.heroFooter > div {
+  display: grid;
+  gap: 6px;
+}
+
+.heroFooterLabel {
+  color: #818196;
+  font-size: 0.66rem;
+  font-weight: 750;
+  letter-spacing: 0.11em;
+}
+
+.heroFooter strong {
+  color: #e6e6f0;
+  font-size: 0.88rem;
+  font-weight: 650;
+}
+
+/* Ilustração abstrata do RFID */
+.visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 300px;
+  isolation: isolate;
+}
+
+.visualGlow {
+  position: absolute;
+  z-index: -1;
+  width: 250px;
+  height: 250px;
+  background: rgb(81 70 255 / 13%);
+  border-radius: 50%;
+  filter: blur(45px);
+}
+
+.rfidCircle {
+  display: grid;
+  place-items: center;
+  width: 190px;
+  height: 190px;
+  background: linear-gradient(145deg, #292653, #141420 70%);
+  border: 1px solid #5750a5;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 13px rgb(81 70 255 / 5%),
+    0 0 0 28px rgb(81 70 255 / 3%),
+    0 20px 55px rgb(0 0 0 / 35%);
+}
+
+.rfidInner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.rfidSymbol {
+  color: #e5e2ff;
+  font-size: 2rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+}
+
+.rfidLine {
+  width: 44px;
+  height: 3px;
+  background: var(--sobre-blue-light);
+  border-radius: 99px;
+}
+
+.rfidCaption {
+  color: #aaa5e9;
+  font-size: 0.61rem;
+  font-weight: 750;
+  letter-spacing: 0.17em;
+}
+
+.node {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 13px;
+  color: #e1e0f0;
+  background: #1b1b29;
+  border: 1px solid #38374f;
+  border-radius: 9px;
+  box-shadow: 0 8px 22px rgb(0 0 0 / 20%);
+  font-size: 0.77rem;
+  font-weight: 650;
+}
+
+.node > span {
+  width: 7px;
+  height: 7px;
+  background: var(--sobre-blue-light);
+  border-radius: 50%;
+}
+
+.nodeTop {
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.nodeRight {
+  right: 0;
+  bottom: 65px;
+}
+
+.nodeBottom {
+  bottom: 13px;
+  left: 12px;
+}
+
+/* Cabeçalhos das seções */
+.sectionHeading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  min-width: 0;
+}
+
+.sectionHeading > div {
+  min-width: 0;
+}
+
+.sectionHeading .eyebrow {
+  margin-bottom: 6px;
+}
+
+.sectionHeading h2,
+.teamIntro h2 {
+  margin: 0;
+  color: var(--sobre-text);
+  font-size: clamp(1.35rem, 2.5vw, 1.8rem);
+  font-weight: 780;
+  letter-spacing: -0.035em;
+  line-height: 1.3;
+}
+
+.sectionHeading > p {
+  max-width: 420px;
+  margin: 0;
+  color: var(--sobre-muted);
+  font-size: 0.87rem;
+  line-height: 1.7;
+}
+
+/* Objetivos */
+.objectiveGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.objectiveCard {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  padding: 23px;
+  background: linear-gradient(145deg, #171720, #121218);
+  border: 1px solid var(--sobre-border);
+  border-radius: 15px;
+  transition: border-color 180ms ease, transform 180ms ease;
+}
+
+.objectiveCard:hover,
+.featureCard:hover,
+.technologyCard:hover {
+  border-color: #4a4677;
+  transform: translateY(-2px);
+}
+
+.cardIcon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  margin-bottom: 21px;
+  color: #b7b1ff;
+  background: rgb(81 70 255 / 13%);
+  border: 1px solid rgb(129 122 255 / 20%);
+  border-radius: 11px;
+  font-size: 0.76rem;
+  font-weight: 850;
+}
+
+.objectiveCard h3,
+.featureCard h3,
+.technologyCard h3 {
+  margin: 0 0 10px;
+  color: #efeff7;
+  font-size: 1rem;
+  font-weight: 720;
+  line-height: 1.45;
+}
+
+.objectiveCard p,
+.featureCard p,
+.technologyCard p,
+.teamIntro > p {
+  margin: 0;
+  color: var(--sobre-muted);
+  font-size: 0.87rem;
+  line-height: 1.75;
+}
+
+/* Fluxo RFID */
+.workflow {
+  display: grid;
+  gap: 22px;
+  padding: clamp(22px, 3vw, 32px);
+  background: #14141d;
+  border: 1px solid var(--sobre-border);
+  border-radius: 17px;
+}
+
+.workflow > .sectionHeading {
+  margin-bottom: 4px;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 22px minmax(0, 1fr) 22px minmax(0, 1fr) 22px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 17px;
+  height: 100%;
+  min-width: 0;
+  padding: 18px;
+  background: #101017;
+  border: 1px solid #2d2d3b;
+  border-radius: 12px;
+}
+
+.stepNumber {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  color: #c4c0ff;
+  background: rgb(81 70 255 / 14%);
+  border-radius: 9px;
+  font-size: 0.78rem;
+  font-weight: 850;
+}
+
+.step h3 {
+  margin: 0 0 8px;
+  color: #eeeeF7;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.step p {
+  margin: 0;
+  color: var(--sobre-muted);
+  font-size: 0.81rem;
+  line-height: 1.7;
+}
+
+.stepConnector {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, #5146ff, #393846);
+}
+
+/* Funcionalidades */
+.featuresSection,
+.technologySection {
+  display: grid;
+  gap: 22px;
+}
+
+.featureGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.featureCard {
+  min-width: 0;
+  padding: 21px;
+  background: #15151e;
+  border: 1px solid var(--sobre-border);
+  border-radius: 14px;
+  transition: border-color 180ms ease, transform 180ms ease;
+}
+
+.featureNumber {
+  display: inline-block;
+  margin-bottom: 18px;
+  color: var(--sobre-blue-light);
+  font-size: 0.73rem;
+  font-weight: 850;
+  letter-spacing: 0.12em;
+}
+
+/* Tecnologias */
+.technologyGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.technologyCard {
+  min-width: 0;
+  padding: 20px;
+  background: linear-gradient(145deg, #171720, #121218);
+  border: 1px solid var(--sobre-border);
+  border-radius: 14px;
+  transition: border-color 180ms ease, transform 180ms ease;
+}
+
+.technologyTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.technologyIcon {
+  display: grid;
+  place-items: center;
+  min-width: 43px;
+  height: 38px;
+  padding: 0 9px;
+  color: #c7c3ff;
+  background: rgb(81 70 255 / 13%);
+  border: 1px solid rgb(129 122 255 / 18%);
+  border-radius: 9px;
+  font-size: 0.69rem;
+  font-weight: 850;
+  letter-spacing: 0.04em;
+}
+
+.technologyCategory {
+  color: #8e8ea2;
+  font-size: 0.72rem;
+  font-weight: 650;
+}
+
+/* Equipe */
+.teamSection {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 32px;
+  padding: clamp(22px, 3vw, 32px);
+  background:
+    radial-gradient(ellipse at 0% 0%, rgb(81 70 255 / 9%), transparent 55%),
+    #14141d;
+  border: 1px solid var(--sobre-border);
+  border-radius: 17px;
+}
+
+.teamIntro {
+  align-self: start;
+}
+
+.teamIntro h2 {
+  margin-bottom: 13px;
+}
+
+.teamIntro > p {
+  max-width: 360px;
+}
+
+.teamGrid {
+  display: grid;
+  gap: 10px;
+}
+
+.memberCard {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+  padding: 13px;
+  background: rgb(12 12 19 / 65%);
+  border: 1px solid #2b2b39;
+  border-radius: 12px;
+}
+
+.memberAvatar {
+  display: block;
+  width: 56px;
+  height: 70px;
+  flex: 0 0 56px;
+  object-fit: cover;
+  background: #201e40;
+  border: 1px solid #514b91;
+  border-radius: 12px;
+}
+
+.memberInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.memberInfo > span {
+  display: block;
+  margin-bottom: 4px;
+  color: #85859a;
+  font-size: 0.61rem;
+  font-weight: 750;
+  letter-spacing: 0.1em;
+}
+
+.memberInfo h3 {
+  margin: 0;
+  color: #ededf5;
+  font-size: 0.85rem;
+  font-weight: 650;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.memberMark {
+  color: #817aff;
+  font-size: 1.25rem;
+  font-weight: 400;
+}
+
+/* Rodapé da página */
+.closing {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  min-width: 0;
+  padding: 22px 25px;
+  background: #101017;
+  border: 1px solid var(--sobre-border);
+  border-radius: 15px;
+}
+
+.closingMark {
+  display: grid;
+  place-items: center;
+  width: 43px;
+  height: 43px;
+  flex: 0 0 43px;
+  color: #fff;
+  background: #0d00a4;
+  border-radius: 12px;
+  font-size: 1.3rem;
+  font-weight: 900;
+}
+
+.closing > div:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+}
+
+.closing h2 {
+  margin: 0 0 4px;
+  color: #f4f4fa;
+  font-size: 0.98rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.closing p {
+  margin: 0;
+  color: var(--sobre-muted);
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+.closingLabel {
+  flex-shrink: 0;
+  color: #85859a;
+  font-size: 0.64rem;
+  font-weight: 750;
+  letter-spacing: 0.1em;
+}
+
+/* Responsividade */
+@media (max-width: 1100px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) minmax(220px, 0.7fr);
+  }
+
+  .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .stepConnector {
+    display: none;
+  }
+
+  .featureGrid,
+  .technologyGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .teamSection {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .teamIntro > p {
+    max-width: 600px;
+  }
+}
+
+@media (max-width: 700px) {
+  .page {
+    gap: 22px;
+  }
+
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 24px;
+  }
+
+  .heroContent h2 {
+    margin-top: 20px;
+    font-size: 2rem;
+  }
+
+  .visual {
+    min-height: 260px;
+    margin: 0 8px;
+  }
+
+  .sectionHeading {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .sectionHeading > p {
+    max-width: 100%;
+  }
+
+  .objectiveGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .objectiveCard {
+    padding: 20px;
+  }
+
+  .cardIcon {
+    margin-bottom: 15px;
+  }
+
+  .workflow {
+    padding: 20px;
+  }
+
+  .teamSection {
+    padding: 22px 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero {
+    padding: 20px 17px;
+    border-radius: 16px;
+  }
+
+  .heroTag {
+    font-size: 0.59rem;
+    letter-spacing: 0.04em;
+  }
+
+  .heroContent h2 {
+    font-size: 1.75rem;
+  }
+
+  .heroContent > p {
+    font-size: 0.9rem;
+  }
+
+  .heroFooter {
+    gap: 18px;
+  }
+
+  .visual {
+    min-height: 230px;
+  }
+
+  .rfidCircle {
+    width: 155px;
+    height: 155px;
+  }
+
+  .rfidSymbol {
+    font-size: 1.65rem;
+  }
+
+  .node {
+    padding: 8px 10px;
+    font-size: 0.69rem;
+  }
+
+  .nodeRight {
+    bottom: 43px;
+  }
+
+  .nodeBottom {
+    bottom: 5px;
+    left: 0;
+  }
+
+  .nodeTop {
+    top: 5px;
+  }
+
+  .steps,
+  .featureGrid,
+  .technologyGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .step {
+    min-height: auto;
+  }
+
+  .closing {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    padding: 18px;
+  }
+
+  .closingLabel {
+    width: 100%;
+    padding-top: 13px;
+    border-top: 1px solid #2b2b39;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .objectiveCard,
+  .featureCard,
+  .technologyCard {
+    transition: none;
+  }
+
+  .objectiveCard:hover,
+  .featureCard:hover,
+  .technologyCard:hover {
+    transform: none;
+  }
+}

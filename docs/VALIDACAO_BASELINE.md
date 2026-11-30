@@ -1,28 +1,52 @@
+> Cópia de distribuição: identificadores RFID físicos foram substituídos por valores fictícios.
+
 # Validação do baseline oficial
 
-Data de consolidação: 07/10/2026.
+Data da última consolidação: 26/10/2026.
 
 ## Origem
 
-Este baseline foi consolidado a partir do ZIP local mais recente do projeto, que já continha as correções posteriores à atividade Web/Mobile V2, incluindo Safe Area no Mobile e dependências atualizadas do Expo.
+Esta versão parte do baseline oficial de 07/10/2026 e incorpora o estado real do protótipo físico validado entre 23/10 e 26/10/2026, além da preparação da integração Wi-Fi/API.
 
-## Verificações realizadas durante a consolidação
+## Validações de software executadas nesta consolidação
 
-- sintaxe do backend (`node --check server.js`): aprovada;
-- TypeScript da Web: aprovado;
-- TypeScript do Mobile: aprovado após ajuste de compatibilidade de tipos do Firebase React Native;
-- estrutura de Safe Area do Mobile preservada (`SafeAreaProvider` + `SafeAreaView`);
-- dependências `react-native-safe-area-context`, `react-native-screens`, `expo-linking`, `expo-constants`, `react-native-web` e `react-dom` preservadas;
-- arquivos locais `.env`, `.env.local` e `.env.development` removidos do baseline público;
-- chaves Firebase reais removidas;
-- `node_modules`, `.expo`, `dist` e artefatos TypeScript removidos;
-- `.gitignore` recriado para a estrutura consolidada;
-- senha padrão `1234` removida do fallback do backend;
-- script MySQL preservado em `database/fitid.sql`;
-- diagnósticos já executados na ESP32-S3 documentados e adicionados em `firmware/diagnostics`.
+- `node --check backend/server.js`: aprovado;
+- sintaxe/transpilação dos arquivos TypeScript alterados (`Treinos.tsx`, `AparelhoTela.tsx`, `types/index.ts`, `schemas/index.ts`): aprovada;
+- estrutura/braces do firmware V3: conferida;
+- `.gitignore` atualizado para impedir commit de `firmware/**/config.h` com SSID/senha/IP local;
+- migração MySQL criada para instalações existentes;
+- seed MySQL atualizado para a tag real do Bruce;
+- backend preparado para escutar explicitamente em `0.0.0.0` e exibir IPv4 LAN no console.
 
-## Observação sobre o build Web no ambiente de auditoria
+## Validações físicas já realizadas pelo grupo
 
-O projeto fornecido continha `node_modules` instalado no Windows. No ambiente Linux usado para a consolidação, o build Vite não pôde ser repetido usando essa mesma pasta porque o Rollup requer um binário opcional específico do sistema operacional. Isso não representa erro no código da Web. O TypeScript da Web foi validado, e o mesmo projeto já havia produzido build com sucesso no Windows durante a entrega V2.
+- ESP32-S3 N16R8: Flash, PSRAM, USB e Wi-Fi validados;
+- RC522: cartão `AA:00:00:01` e tag `AA:00:00:02` lidos repetidamente;
+- Hosyond ST7796U: cores e interface FITID exibidas corretamente;
+- LCD + RC522 simultâneos no SPI compartilhado: aprovados;
+- firmware V1: aluno -> exercício -> séries -> descanso aprovado;
+- firmware V2 local: múltiplos exercícios, séries, descanso e conclusão do treino aprovado;
+- modo demonstração em 10 segundos: aprovado.
 
-Após extrair o baseline em um computador de desenvolvimento, execute `scripts/windows/PREPARAR_FITID.bat` e depois `scripts/windows/VERIFICAR_FITID.bat` para reinstalar dependências nativas do sistema e repetir a validação completa.
+## Falha crítica já diagnosticada
+
+A tela apagada/chuvisco RGB foi causada por perda do GND comum entre ESP32 e fonte/Hosyond. A montagem atual voltou a funcionar ao restabelecer resistência próxima de 0 ohm entre os terras. Esse teste deve ser repetido antes de suspeitar de software em falhas futuras.
+
+## V3 API
+
+`firmware/fitid_firmware_v3_api` está **preparado para teste**, não marcado ainda como validado fisicamente.
+
+A ordem correta de validação é:
+
+1. executar a migração do banco existente;
+2. iniciar backend;
+3. confirmar IPv4 LAN exibido pelo backend;
+4. executar `wifi_api_smoke_test` e obter HTTP 200 em `/diagnostico`;
+5. configurar `config.h`;
+6. carregar V3;
+7. aproximar a tag `AA:00:00:02`;
+8. validar sessão, heartbeat, finalização, histórico e liberação do aparelho.
+
+## Build completo Web/Mobile
+
+Este ZIP não contém `node_modules`. A auditoria atual validou sintaxe dos arquivos Web modificados, mas o build completo deve ser repetido no Windows do projeto após `scripts/windows/PREPARAR_FITID.bat`, usando `scripts/windows/VERIFICAR_FITID.bat`.

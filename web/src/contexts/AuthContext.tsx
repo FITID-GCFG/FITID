@@ -49,6 +49,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
       await refresh();
       setLoading(false);
+    }, () => {
+      // Falha de observação: não manter a rota privada liberada ou carregando.
+      setUsuario(null);
+      setUsuarioFirebase(null);
+      setLoading(false);
     });
 
     return cancelarObservacao;

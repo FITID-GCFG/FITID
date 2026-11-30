@@ -81,6 +81,7 @@ export interface TreinoItem {
   gif: string | null;
   series: number;
   repeticoes: number;
+  descanso_segundos: number;
   ordem: number;
 }
 
@@ -155,6 +156,9 @@ export interface SessaoUso {
   gif: string | null;
   series: number;
   repeticoes: number | string;
+  descanso_segundos: number;
+  proximo_exercicio?: string | null;
+  proximo_grupo_nome?: string | null;
 }
 
 export interface EstatisticasAvancadas {

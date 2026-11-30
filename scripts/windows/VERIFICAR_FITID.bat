@@ -22,6 +22,8 @@ popd
 pushd mobile
 call npm run check
 if errorlevel 1 (popd & echo ERRO NO TYPESCRIPT MOBILE & pause & exit /b 1)
+call npm run test:api
+if errorlevel 1 (popd & echo ERRO NOS TESTES DA API MOBILE & pause & exit /b 1)
 popd
 
 echo.

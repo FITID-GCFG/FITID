@@ -43,7 +43,7 @@ export default function Login() {
 
       <View style={styles.card}>
         <Text style={styles.titulo}>Entrar</Text>
-        <Text style={styles.texto}>Use seu e-mail e senha cadastrados no Firebase Authentication.</Text>
+        <Text style={styles.texto}>Entre com seu e-mail e sua senha para acessar o FITID.</Text>
         <TextInput value={email} onChangeText={setEmail} placeholder="E-mail" placeholderTextColor={Cores.textoSecundario} keyboardType="email-address" autoCapitalize="none" style={styles.input} />
         <TextInput value={senha} onChangeText={setSenha} placeholder="Senha" placeholderTextColor={Cores.textoSecundario} secureTextEntry style={styles.input} />
         <Pressable style={styles.botao} onPress={entrar} disabled={enviando}>

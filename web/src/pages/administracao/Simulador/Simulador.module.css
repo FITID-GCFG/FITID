@@ -1,0 +1,447 @@
+/* ==========================================================================
+   FITID — Simulador RFID
+   Tema escuro, detalhes em azul e layout responsivo
+   ========================================================================== */
+
+.page {
+  --sim-blue: #5146ff;
+  --sim-blue-light: #817aff;
+  --sim-border: #2d2d3b;
+  --sim-muted: #9999ab;
+  display: grid;
+  gap: 24px;
+  min-width: 0;
+}
+
+/* Cabeçalho da página */
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  min-width: 0;
+}
+
+.headerContent {
+  min-width: 0;
+}
+
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 8px;
+  color: var(--sim-blue-light);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+}
+
+.headerDescription {
+  max-width: 720px;
+  margin: 8px 0 0;
+  color: var(--sim-muted);
+  font-size: 0.92rem;
+  line-height: 1.75;
+}
+
+/* Cartões principais */
+.panel {
+  display: grid;
+  align-content: start;
+  gap: 22px;
+  min-width: 0;
+  padding: 25px;
+  background: linear-gradient(145deg, #171720 0%, #111117 100%);
+  border: 1px solid var(--sim-border);
+  border-radius: 16px;
+  box-shadow: 0 10px 28px rgb(0 0 0 / 15%);
+}
+
+.panelHeader {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #2b2b39;
+}
+
+.panelIcon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  color: #c7c3ff;
+  background: rgb(81 70 255 / 14%);
+  border: 1px solid rgb(129 122 255 / 20%);
+  border-radius: 11px;
+  font-size: 0.72rem;
+  font-weight: 850;
+}
+
+.panelTitle {
+  margin: 0 0 6px;
+  color: #f2f2f8;
+  font-size: 1.08rem;
+  font-weight: 750;
+  line-height: 1.4;
+}
+
+.panelDescription {
+  margin: 0;
+  color: var(--sim-muted);
+  font-size: 0.85rem;
+  line-height: 1.7;
+}
+
+/* Formulário de identificação */
+.form {
+  display: grid;
+  gap: 20px;
+}
+
+.field {
+  display: grid;
+  gap: 9px;
+  min-width: 0;
+}
+
+.label {
+  color: #e5e5ef;
+  font-size: 0.85rem;
+  font-weight: 650;
+}
+
+.fieldHint {
+  margin: 0;
+  color: #858599;
+  font-size: 0.77rem;
+  line-height: 1.6;
+}
+
+.select {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 11px 13px;
+  color: #f0f0f7;
+  background: #0d0d14;
+  border: 1px solid #343443;
+  border-radius: 10px;
+  outline: none;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.select:focus {
+  border-color: var(--sim-blue-light);
+  box-shadow: 0 0 0 3px rgb(81 70 255 / 16%);
+}
+
+.select:disabled {
+  color: #858599;
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.select option {
+  color: #f0f0f7;
+  background: #14141d;
+}
+
+/* Aluno selecionado */
+.selectedStudent {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 15px;
+  background: rgb(81 70 255 / 7%);
+  border: 1px solid rgb(129 122 255 / 18%);
+  border-radius: 12px;
+}
+
+.studentAvatar {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  color: #d2ceff;
+  background: #27234f;
+  border: 1px solid #494382;
+  border-radius: 11px;
+  font-size: 0.9rem;
+  font-weight: 850;
+}
+
+.studentInfo {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.studentName {
+  color: #f0efff;
+  font-size: 0.9rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.studentRfid {
+  color: #a8a4d9;
+  font-size: 0.77rem;
+  overflow-wrap: anywhere;
+}
+
+/* Botão principal */
+.startButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 49px;
+  padding: 13px 18px;
+  color: #fff;
+  background: linear-gradient(135deg, #5146ff 0%, #3428d9 100%);
+  border: 1px solid rgb(129 122 255 / 45%);
+  border-radius: 11px;
+  box-shadow: 0 6px 18px rgb(48 37 190 / 20%);
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 750;
+  cursor: pointer;
+  transition: transform 180ms ease, filter 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.startButton:hover:not(:disabled) {
+  filter: brightness(1.12);
+  box-shadow: 0 9px 24px rgb(48 37 190 / 30%);
+  transform: translateY(-1px);
+}
+
+.startButton:focus-visible,
+.releaseButton:focus-visible {
+  outline: 2px solid #aaa5ff;
+  outline-offset: 3px;
+}
+
+.startButton:disabled {
+  cursor: not-allowed;
+  filter: grayscale(0.35);
+  opacity: 0.55;
+}
+
+/* Ação secundária e destrutiva */
+.releaseButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 10px 14px;
+  color: #ffb8c0;
+  background: rgb(190 40 64 / 9%);
+  border: 1px solid rgb(255 100 120 / 28%);
+  border-radius: 10px;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 180ms ease, border-color 180ms ease;
+}
+
+.releaseButton:hover {
+  background: rgb(190 40 64 / 16%);
+  border-color: rgb(255 100 120 / 48%);
+}
+
+/* Caixa explicativa */
+.demoPanel {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 20px;
+  min-width: 0;
+  padding: 25px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgb(81 70 255 / 12%), transparent 48%),
+    linear-gradient(145deg, #171720 0%, #111117 100%);
+  border: 1px solid var(--sim-border);
+  border-radius: 16px;
+}
+
+.demoPanel::before {
+  position: absolute;
+  top: 0;
+  left: 25px;
+  width: 46px;
+  height: 3px;
+  content: "";
+  background: var(--sim-blue);
+  border-radius: 0 0 4px 4px;
+}
+
+.demoTitle {
+  margin: 0;
+  color: #f2f2f8;
+  font-size: 1.08rem;
+  font-weight: 750;
+}
+
+.demoDescription {
+  margin: 0;
+  color: var(--sim-muted);
+  font-size: 0.87rem;
+  line-height: 1.75;
+}
+
+/* Etapas da demonstração */
+.steps {
+  display: grid;
+  gap: 0;
+}
+
+.step {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  padding: 14px 0;
+  border-bottom: 1px solid #292936;
+}
+
+.step:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.stepNumber {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  color: #c6c2ff;
+  background: rgb(81 70 255 / 14%);
+  border: 1px solid rgb(129 122 255 / 20%);
+  border-radius: 9px;
+  font-size: 0.72rem;
+  font-weight: 850;
+}
+
+.stepContent {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.stepTitle {
+  color: #e9e9f3;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.stepDescription {
+  color: #9292a4;
+  font-size: 0.8rem;
+  line-height: 1.65;
+}
+
+/* Estado de erro */
+.error {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 15px 17px;
+  color: #ffc2c8;
+  background: rgb(190 40 64 / 10%);
+  border: 1px solid rgb(255 100 120 / 27%);
+  border-radius: 12px;
+  font-size: 0.87rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.errorMark {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+  color: #ffc2c8;
+  border: 1px solid rgb(255 100 120 / 40%);
+  border-radius: 50%;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+/* Nota de demonstração */
+.notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 13px 15px;
+  color: #b5b5c6;
+  background: #101017;
+  border: 1px solid #2b2b39;
+  border-radius: 11px;
+  font-size: 0.79rem;
+  line-height: 1.7;
+}
+
+.notice strong {
+  color: #dedcff;
+  font-weight: 700;
+}
+
+/* Responsividade */
+@media (max-width: 760px) {
+  .header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .releaseButton {
+    width: 100%;
+  }
+
+  .panel,
+  .demoPanel {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .panel,
+  .demoPanel {
+    padding: 17px;
+    border-radius: 13px;
+  }
+
+  .panelHeader {
+    gap: 10px;
+  }
+
+  .panelIcon {
+    width: 37px;
+    height: 37px;
+    flex-basis: 37px;
+  }
+
+  .startButton {
+    padding: 13px 12px;
+    font-size: 0.82rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .select,
+  .startButton,
+  .releaseButton {
+    transition: none;
+  }
+
+  .startButton:hover:not(:disabled) {
+    transform: none;
+  }
+}

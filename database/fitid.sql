@@ -1,3 +1,5 @@
+-- Base fictícia para demonstração local. Senha de exemplo dos dois admins: FitidDemo!2026.
+-- NÃO execute no banco existente: o comando seguinte APAGA a base fitid.
 DROP DATABASE IF EXISTS fitid;
 CREATE DATABASE fitid CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE fitid;
@@ -49,10 +51,12 @@ CREATE TABLE grupos_equipamento (
     academia_id INT NOT NULL,
     nome VARCHAR(100) NOT NULL,
     ativo TINYINT(1) NOT NULL DEFAULT 1,
+    nome_ativo VARCHAR(100)
+        GENERATED ALWAYS AS (CASE WHEN ativo = 1 THEN LOWER(TRIM(nome)) ELSE NULL END) STORED,
     criado_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (academia_id) REFERENCES academias(id)
     ON DELETE CASCADE,
-    UNIQUE (academia_id, nome)
+    UNIQUE KEY uq_grupos_nome_ativo (academia_id, nome_ativo)
 );
 
 CREATE TABLE aparelhos (
@@ -62,11 +66,14 @@ CREATE TABLE aparelhos (
     nome VARCHAR(100) NOT NULL,
     status VARCHAR(20) NOT NULL DEFAULT 'livre',
     ativo TINYINT(1) NOT NULL DEFAULT 1,
+    nome_ativo VARCHAR(100)
+        GENERATED ALWAYS AS (CASE WHEN ativo = 1 THEN LOWER(TRIM(nome)) ELSE NULL END) STORED,
     criado_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (academia_id) REFERENCES academias(id)
     ON DELETE CASCADE,
     FOREIGN KEY (grupo_id) REFERENCES grupos_equipamento(id)
-    ON DELETE RESTRICT
+    ON DELETE RESTRICT,
+    UNIQUE KEY uq_aparelhos_nome_ativo (academia_id, nome_ativo)
 );
 
 CREATE TABLE exercicios (
@@ -77,11 +84,14 @@ CREATE TABLE exercicios (
     gif VARCHAR(500),
     descricao TEXT,
     ativo TINYINT(1) NOT NULL DEFAULT 1,
+    nome_ativo VARCHAR(100)
+        GENERATED ALWAYS AS (CASE WHEN ativo = 1 THEN LOWER(TRIM(nome)) ELSE NULL END) STORED,
     criado_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (academia_id) REFERENCES academias(id)
     ON DELETE CASCADE,
     FOREIGN KEY (grupo_id) REFERENCES grupos_equipamento(id)
-    ON DELETE RESTRICT
+    ON DELETE RESTRICT,
+    UNIQUE KEY uq_exercicios_nome_ativo (academia_id, nome_ativo)
 );
 
 CREATE TABLE planos_treino (
@@ -91,11 +101,14 @@ CREATE TABLE planos_treino (
     nome VARCHAR(100) NOT NULL,
     objetivo VARCHAR(200),
     ativo TINYINT(1) NOT NULL DEFAULT 1,
+    nome_ativo VARCHAR(100)
+        GENERATED ALWAYS AS (CASE WHEN ativo = 1 THEN LOWER(TRIM(nome)) ELSE NULL END) STORED,
     criado_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (academia_id) REFERENCES academias(id)
     ON DELETE CASCADE,
     FOREIGN KEY (aluno_id) REFERENCES alunos(id)
-    ON DELETE CASCADE
+    ON DELETE CASCADE,
+    UNIQUE KEY uq_planos_nome_ativo (academia_id, aluno_id, nome_ativo)
 );
 
 CREATE TABLE plano_exercicios (
@@ -105,13 +118,15 @@ CREATE TABLE plano_exercicios (
     exercicio_id INT NOT NULL,
     series INT NOT NULL,
     repeticoes INT NOT NULL,
+    descanso_segundos INT NOT NULL DEFAULT 45,
     ordem INT DEFAULT 1,
     FOREIGN KEY (academia_id) REFERENCES academias(id)
     ON DELETE CASCADE,
     FOREIGN KEY (plano_id) REFERENCES planos_treino(id)
     ON DELETE CASCADE,
     FOREIGN KEY (exercicio_id) REFERENCES exercicios(id)
-    ON DELETE RESTRICT
+    ON DELETE RESTRICT,
+    UNIQUE KEY uq_plano_exercicio_unico (plano_id, exercicio_id)
 );
 
 CREATE TABLE historico (
@@ -147,6 +162,7 @@ CREATE TABLE sessoes_uso (
     gif VARCHAR(500) NULL,
     series INT NOT NULL,
     repeticoes VARCHAR(20) NOT NULL,
+    descanso_segundos INT NOT NULL DEFAULT 45,
     inicio DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     fim DATETIME NULL,
     ultima_atividade DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -168,12 +184,12 @@ VALUES
 
 INSERT INTO usuarios (academia_id, nome, email, senha, tipo)
 VALUES
-(1, 'Conta FitCenter', 'admin@fitid.com', 'scrypt$d94352024640b7ee1af8c2b783334102$543e92c49ea3f8cef2638a049831503dc97a6da068aff40b96cd1fc958580ced11335e55c5047e9449b09714ff4353d2d6a39f672a1dc2b7f480f972ad6a3cc3', 'admin'),
-(2, 'Conta Iron Club', 'iron@fitid.com', 'scrypt$f2f1530052e17fdab5e2de44819478d0$168f7b94a534120895a8dec54ecc44cc96d01fc38ed33ad4cb543faef71b3911595c08b2fbd731391ca8440d26eb68e75ad2cf179af865b7f15ba2d7bdf1fc20', 'admin');
+(1, 'Conta FitCenter', 'admin@fitid.com', 'scrypt$c37b05ed6318b53877e18f950725b3cb$befa14e5b99f66e32bcc3b7df95bbf483bf182702d9c274d4366d88acc85e6ecdfdc187f9ad448c8733088b2fa1ed4f37d66bd02c905650920a888cc8511536a', 'admin'),
+(2, 'Conta Iron Club', 'iron@fitid.com', 'scrypt$634d6037aa5daa65276ff183781525cb$1656a3dbcfb65608443c1216dbf72a6ea2acb98f8347deb53f0b443e737017741eafdacc67c5c76a32d743d1abe66c4cff5cb22b3341df5eb8a3e26ac08d5469', 'admin');
 
 INSERT INTO alunos (academia_id, nome, rfid, status)
 VALUES
-(1, 'Bruce', '123456', 'ativo'),
+(1, 'Bruce', 'AA:00:00:02', 'ativo'),
 (1, 'Carlos', '999999', 'ativo'),
 (1, 'Bartolomeu', '888888', 'ativo'),
 (1, 'Aluno Inativo Exemplo', '111111', 'inativo'),
@@ -211,7 +227,7 @@ VALUES
 (1, 1, 'Supino inclinado', NULL, 'Variação para porção superior do peitoral.'),
 (1, 3, 'Puxada alta', NULL, 'Exercício de costas feito na polia.'),
 (1, 3, 'Tríceps corda', NULL, 'Exercício de tríceps feito na polia.'),
-(1, 4, 'Remada baixa', 'https://www.mundoboaforma.com.br/wp-content/uploads/2020/12/remada-alta-com-barra.gif', 'Exercício de costas/remada.'),
+(1, 4, 'Remada baixa', NULL, 'Exercício de costas/remada. Adicione um GIF específico de remada baixa antes da demonstração visual.'),
 (1, 2, 'Leg Press', 'https://www.mundoboaforma.com.br/wp-content/uploads/2020/12/leg-press-45-tradicional.gif', 'Exercício de pernas no leg press.'),
 (1, 5, 'Cadeira Extensora', NULL, 'Exercício de quadríceps.'),
 (1, 6, 'Caminhada na Esteira', NULL, 'Exercício cardiovascular.'),
@@ -227,14 +243,14 @@ VALUES
 (2, 5, 'Treino A - Pernas', 'Hipertrofia'),
 (2, 6, 'Treino A - Cardio', 'Condicionamento');
 
-INSERT INTO plano_exercicios (academia_id, plano_id, exercicio_id, series, repeticoes, ordem)
+INSERT INTO plano_exercicios (academia_id, plano_id, exercicio_id, series, repeticoes, descanso_segundos, ordem)
 VALUES
-(1, 1, 1, 4, 10, 1),
-(1, 1, 5, 3, 10, 2),
-(1, 2, 6, 4, 12, 1),
-(1, 3, 3, 3, 12, 1),
-(2, 4, 9, 4, 12, 1),
-(2, 5, 10, 1, 20, 1);
+(1, 1, 1, 4, 10, 45, 1),
+(1, 1, 5, 3, 10, 45, 2),
+(1, 2, 6, 4, 12, 45, 1),
+(1, 3, 3, 3, 12, 45, 1),
+(2, 4, 9, 4, 12, 45, 1),
+(2, 5, 10, 1, 20, 45, 1);
 
 INSERT INTO historico (academia_id, aluno_id, aparelho_id, plano_exercicio_id, exercicio, status)
 VALUES

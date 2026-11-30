@@ -1,0 +1,487 @@
+/* ==========================================================================
+   FITID — AuthPages.module.css
+   Autenticação com visual dark, gradiente azul e estilo profissional
+   ========================================================================== */
+
+.authPage {
+  --auth-bg: #070707;
+  --auth-surface: #101010;
+  --auth-border: #292929;
+  --auth-text: #f5f5f5;
+  --auth-muted: #a0a0a0;
+  --auth-blue: #0d00a4;
+
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 28px;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      ellipse at 12% 20%,
+      rgba(13, 0, 164, 0.2),
+      transparent 42%
+    ),
+    radial-gradient(
+      ellipse at 90% 85%,
+      rgba(13, 0, 164, 0.13),
+      transparent 40%
+    ),
+    linear-gradient(135deg, #050505, #0a0a0a 55%, #060606);
+  color: var(--auth-text);
+  animation: authFadeIn 450ms ease both;
+}
+
+.authPage *,
+.authPage *::before,
+.authPage *::after {
+  box-sizing: border-box;
+}
+
+/* ---------- Cartão principal ---------- */
+
+.authCard {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+  width: min(1060px, 100%);
+  max-height: calc(100dvh - 56px);
+  overflow: auto;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  background: rgba(12, 12, 12, 0.96);
+  box-shadow: 0 28px 90px rgba(0, 0, 0, 0.4);
+  animation: authRiseIn 600ms ease both;
+}
+
+/* ---------- Painel de apresentação ---------- */
+
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  padding: clamp(32px, 5vw, 62px);
+  overflow: hidden;
+  border-right: 1px solid var(--auth-border);
+  background:
+    radial-gradient(
+      ellipse at 10% 0%,
+      rgba(13, 0, 164, 0.42),
+      transparent 55%
+    ),
+    linear-gradient(145deg, #101010 0%, #090909 65%, #060606 100%);
+}
+
+.hero::after {
+  position: absolute;
+  right: -100px;
+  bottom: -120px;
+  width: 280px;
+  height: 280px;
+  border: 1px solid rgba(13, 0, 164, 0.22);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 35px rgba(13, 0, 164, 0.035),
+    0 0 0 70px rgba(13, 0, 164, 0.025);
+  content: "";
+  pointer-events: none;
+}
+
+.hero > * {
+  position: relative;
+  z-index: 1;
+}
+
+.hero :global(.badge) {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.035);
+  color: #d0d0d0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+}
+
+.hero h1 {
+  margin: 28px 0 16px;
+  background: linear-gradient(100deg, #ffffff 35%, #aaa4ff 75%, #0d00a4);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-size: clamp(3rem, 6vw, 5rem);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.07em;
+}
+
+.hero p {
+  max-width: 430px;
+  margin: 0;
+  color: #aaa;
+  font-size: 0.94rem;
+  line-height: 1.85;
+}
+
+/* ---------- Benefícios ---------- */
+
+.features {
+  display: grid;
+  gap: 10px;
+  margin-top: 32px;
+}
+
+.features span {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.025);
+  color: #d1d1d1;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  transition:
+    border-color 180ms ease,
+    background 180ms ease,
+    transform 180ms ease;
+}
+
+.features span::before {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  border-radius: 50%;
+  background: var(--auth-blue);
+  box-shadow: 0 0 10px rgba(13, 0, 164, 0.45);
+  content: "";
+}
+
+.features span:hover {
+  transform: translateX(3px);
+  border-color: rgba(13, 0, 164, 0.5);
+  background: rgba(13, 0, 164, 0.07);
+}
+
+/* ---------- Área do formulário ---------- */
+
+.formArea {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  padding: clamp(30px, 4.5vw, 54px);
+  background: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.018),
+    transparent 55%
+  );
+}
+
+.formArea h2 {
+  margin: 0 0 10px;
+  color: #fff;
+  font-size: clamp(1.65rem, 3vw, 2rem);
+  font-weight: 750;
+  letter-spacing: -0.05em;
+}
+
+.formArea > p {
+  margin: 0 0 28px;
+  color: var(--auth-muted);
+  font-size: 0.88rem;
+  line-height: 1.75;
+}
+
+/* ---------- Formulário ---------- */
+
+.formArea :global(.form-grid) {
+  display: grid;
+  gap: 20px;
+}
+
+.formArea :global(.form-row) {
+  display: grid;
+  gap: 9px;
+  min-width: 0;
+}
+
+.formArea :global(.form-row label) {
+  color: #e4e4e4;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.formArea :global(.form-row input) {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px solid #303030;
+  border-radius: 6px;
+  outline: none;
+  background: #0b0b0b;
+  color: #fff;
+  font: inherit;
+  font-size: 0.9rem;
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    background 180ms ease;
+}
+
+.formArea :global(.form-row input)::placeholder {
+  color: #666;
+}
+
+.formArea :global(.form-row input:hover) {
+  border-color: #414141;
+}
+
+.formArea :global(.form-row input:focus) {
+  border-color: #0d00a4;
+  background: #0e0e0e;
+  box-shadow: 0 0 0 3px rgba(13, 0, 164, 0.2);
+}
+
+.formArea :global(.form-row input:focus-visible) {
+  outline: 2px solid rgba(129, 122, 255, 0.75);
+  outline-offset: 2px;
+}
+
+.formArea :global(.error-message) {
+  color: #ff8585;
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+/* Botão de entrar — utiliza a classe global .btn do projeto */
+
+.formArea :global(.btn) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 49px;
+  margin-top: 3px;
+  padding: 0 18px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 6px;
+  background: #0d00a4;
+  color: #fff;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 650;
+  cursor: pointer;
+  transition:
+    background 180ms ease,
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    opacity 180ms ease;
+}
+
+.formArea :global(.btn:hover:not(:disabled)) {
+  transform: translateY(-1px);
+  background: #1710bd;
+  box-shadow: 0 8px 24px rgba(13, 0, 164, 0.25);
+}
+
+.formArea :global(.btn:active:not(:disabled)) {
+  transform: translateY(0);
+}
+
+.formArea :global(.btn:disabled) {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+/* ---------- Links auxiliares ---------- */
+
+.links {
+  display: grid;
+  gap: 15px;
+  margin-top: 26px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.82rem;
+}
+
+.links a {
+  width: fit-content;
+  color: #aaa5ff;
+  text-decoration: none;
+  transition:
+    color 180ms ease,
+    transform 180ms ease;
+}
+
+.links a:hover {
+  transform: translateX(3px);
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.links a:focus-visible {
+  outline: 2px solid #817aff;
+  outline-offset: 4px;
+}
+
+/* ---------- Animações ---------- */
+
+@keyframes authFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes authRiseIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- Telas médias ---------- */
+
+@media (max-width: 860px) {
+  .authPage {
+    padding: 22px;
+  }
+
+  .authCard {
+    grid-template-columns: minmax(0, 1fr);
+    width: min(560px, 100%);
+    max-height: none;
+  }
+
+  .hero {
+    padding: 34px;
+    border-right: 0;
+    border-bottom: 1px solid var(--auth-border);
+  }
+
+  .hero h1 {
+    margin-top: 20px;
+    font-size: clamp(2.8rem, 8vw, 4rem);
+  }
+
+  .hero p {
+    max-width: 500px;
+  }
+
+  .features {
+    grid-template-columns: 1fr;
+    margin-top: 24px;
+  }
+
+  .formArea {
+    padding: 34px;
+  }
+}
+
+/* ---------- Celulares ---------- */
+
+@media (max-width: 480px) {
+  .authPage {
+    display: block;
+    padding: 12px;
+  }
+
+  .authCard {
+    width: 100%;
+    border-radius: 8px;
+  }
+
+  .hero {
+    padding: 27px 22px;
+  }
+
+  .hero h1 {
+    margin: 20px 0 13px;
+    font-size: clamp(2.6rem, 12vw, 3.5rem);
+  }
+
+  .hero p {
+    font-size: 0.86rem;
+    line-height: 1.75;
+  }
+
+  .features {
+    gap: 8px;
+    margin-top: 21px;
+  }
+
+  .features span {
+    min-height: 43px;
+    padding: 10px 11px;
+    font-size: 0.79rem;
+  }
+
+  .formArea {
+    padding: 28px 22px;
+  }
+
+  .formArea h2 {
+    font-size: 1.65rem;
+  }
+
+  .formArea > p {
+    margin-bottom: 23px;
+    font-size: 0.84rem;
+  }
+
+  .formArea :global(.form-grid) {
+    gap: 17px;
+  }
+
+  .links {
+    gap: 14px;
+    margin-top: 23px;
+    padding-top: 19px;
+    font-size: 0.79rem;
+  }
+}
+
+/* ---------- Acessibilidade ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .authPage,
+  .authCard {
+    animation: none;
+  }
+
+  .features span,
+  .formArea :global(.form-row input),
+  .formArea :global(.btn),
+  .links a {
+    transition: none;
+  }
+
+  .features span:hover,
+  .links a:hover,
+  .formArea :global(.btn:hover:not(:disabled)) {
+    transform: none;
+  }
+}

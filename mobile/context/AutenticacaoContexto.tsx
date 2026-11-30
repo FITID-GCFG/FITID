@@ -17,6 +17,10 @@ export function AutenticacaoProvider({ children }: { children: ReactNode }) {
     const cancelar = onAuthStateChanged(auth, (usuarioAtual) => {
       setUsuario(usuarioAtual);
       setCarregando(false);
+    }, () => {
+      // Não deixe o aplicativo preso no carregamento se o Firebase falhar.
+      setUsuario(null);
+      setCarregando(false);
     });
     return cancelar;
   }, []);

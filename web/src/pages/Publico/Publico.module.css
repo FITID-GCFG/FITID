@@ -1,5 +1,0 @@
-.page { min-height: 100vh; padding: 40px 0; }
-.header { margin-bottom: 26px; }
-.cards { margin-top: 24px; }
-.aparelho { padding: 16px; border-radius: 18px; background: rgba(255,255,255,.05); border: 1px solid var(--color-border); }
-.aparelho p { margin: 6px 0 0; color: var(--color-muted); }

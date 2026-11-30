@@ -1,0 +1,17 @@
+/* Estilos locais da página: a identidade compartilhada permanece em global.css. */
+.pagina {
+  min-width: 0;
+}
+
+/* Tabelas extensas precisam manter o scroll dentro do card no celular. */
+.pagina :global(.table-wrap) {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+@media (max-width: 760px) {
+  .pagina :global(.grid-2),
+  .pagina :global(.grid-3) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

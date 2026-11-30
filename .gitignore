@@ -27,3 +27,9 @@ Thumbs.db
 # IDE
 .vscode/
 .idea/
+
+# Configuracao local do firmware (Wi-Fi/IP)
+firmware/**/config.h
+
+# Cache local de mídia do backend
+backend/cache/

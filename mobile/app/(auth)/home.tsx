@@ -10,7 +10,7 @@ interface AtalhoProps {
   titulo: string;
   descricao: string;
   icone: keyof typeof MaterialCommunityIcons.glyphMap;
-  rota: '/(auth)/perfil' | '/(auth)/sobre';
+  rota: '/(auth)/perfil' | '/(auth)/sobre' | '/(auth)/lotacao';
 }
 
 function Atalho({ titulo, descricao, icone, rota }: AtalhoProps) {
@@ -35,23 +35,24 @@ export default function Home() {
       <Cabecalho titulo="FITID" mostrarSair />
       <ScrollView contentContainerStyle={styles.conteudo}>
         <Text style={styles.saudacao}>Olá, {primeiroNome}</Text>
-        <Text style={styles.texto}>Este é o acesso Mobile do aluno.</Text>
+        <Text style={styles.texto}>Vai treinar hoje? Veja quais aparelhos estão disponíveis na academia.</Text>
 
         <View style={styles.statusCard}>
           <MaterialCommunityIcons name="shield-check" size={30} color={Cores.destaque} />
           <View style={{ flex: 1 }}>
-            <Text style={styles.statusTitulo}>Acesso autenticado</Text>
-            <Text style={styles.statusTexto}>Sua sessão está protegida pelo Firebase Authentication.</Text>
+            <Text style={styles.statusTitulo}>Você está conectado</Text>
+            <Text style={styles.statusTexto}>Você já pode acessar os recursos do aplicativo.</Text>
           </View>
         </View>
 
         <Text style={styles.secao}>Acesso rápido</Text>
-        <Atalho titulo="Meu perfil" descricao="Veja os dados da conta autenticada." icone="account-circle" rota="/(auth)/perfil" />
-        <Atalho titulo="Sobre o FITID" descricao="Objetivo, funções e integrantes do projeto." icone="information-outline" rota="/(auth)/sobre" />
+        <Atalho titulo="Lotação dos aparelhos" descricao="Confira quais aparelhos estão livres." icone="dumbbell" rota="/(auth)/lotacao" />
+        <Atalho titulo="Meu perfil" descricao="Consulte os dados da sua conta." icone="account-circle" rota="/(auth)/perfil" />
+        <Atalho titulo="Sobre o FITID" descricao="Conheça o projeto e quem o desenvolveu." icone="information-outline" rota="/(auth)/sobre" />
 
         <View style={styles.proximoPasso}>
-          <Text style={styles.proximoTitulo}>Próximas integrações</Text>
-          <Text style={styles.proximoTexto}>Treino, histórico e identificação do aluno serão ligados ao banco atual do FITID em uma próxima etapa.</Text>
+          <Text style={styles.proximoTitulo}>O que vem por aí</Text>
+          <Text style={styles.proximoTexto}>Quer consultar sua ficha e seu histórico pelo celular? Esses recursos ainda não estão disponíveis no aplicativo.</Text>
         </View>
       </ScrollView>
     </View>

@@ -6,16 +6,19 @@ const PDFDocument = require("pdfkit");
 const http = require("http");
 const crypto = require("crypto");
 const path = require("path");
+const os = require("os");
 const { Server } = require("socket.io");
+const { obterGif, gifCacheKey } = require("./gif-cache");
 
 const app = express();
 const server = http.createServer(app);
 const db = require("./database");
 
 const PORT = Number(process.env.PORT || 3000);
+const HOST = process.env.HOST || "0.0.0.0";
 const SESSION_SECRET = process.env.SESSION_SECRET || "fitid-demo-local-troque-em-producao";
 const SESSION_TIMEOUT_MINUTES = Math.max(1, Number(process.env.SESSION_TIMEOUT_MINUTES || 10));
-const FRONTEND_ORIGINS = (process.env.FRONTEND_ORIGINS || "http://localhost:5173,http://127.0.0.1:5173")
+const FRONTEND_ORIGINS = (process.env.FRONTEND_ORIGINS || "http://localhost:5173,http://127.0.0.1:5173,http://localhost:3000,http://127.0.0.1:3000")
     .split(",")
     .map((item) => item.trim())
     .filter(Boolean);
@@ -82,13 +85,47 @@ function normalizarCodigo(codigo) {
     return String(codigo || "").trim().toLowerCase().replace(/\s+/g, "-");
 }
 
-function erroServidor(res, err) {
+function normalizarRfid(rfid) {
+    const bruto = String(rfid || "").trim().toUpperCase();
+    if (!bruto) return "";
+
+    // Mantém compatibilidade com cadastros antigos puramente numéricos.
+    if (/^\d+$/.test(bruto)) return bruto;
+
+    // UIDs reais do RC522 podem chegar como "AA:00:00:02", "aa-00-00-02"
+    // ou "AA000002". Padronizamos UIDs hexadecimais em pares separados por ':'.
+    const somenteHex = bruto.replace(/[^0-9A-F]/g, "");
+    const pareceUidHex = /^[0-9A-F]+$/.test(somenteHex)
+        && somenteHex.length >= 8
+        && somenteHex.length % 2 === 0;
+
+    if (pareceUidHex) {
+        return somenteHex.match(/.{2}/g).join(":");
+    }
+
+    return bruto;
+}
+
+function enderecosLanIpv4() {
+    const encontrados = [];
+    const interfaces = os.networkInterfaces();
+    for (const [nome, enderecos] of Object.entries(interfaces)) {
+        for (const item of enderecos || []) {
+            if (item.family === "IPv4" && !item.internal) {
+                encontrados.push({ interface: nome, endereco: item.address });
+            }
+        }
+    }
+    return encontrados;
+}
+
+function erroServidor(res, err, mensagemDuplicidade) {
     console.error("[FITID] Erro interno:", err && err.stack ? err.stack : err);
 
     if (err && err.code === "ER_DUP_ENTRY") {
         return res.status(409).json({
             sucesso: false,
-            mensagem: "Já existe um cadastro com esses dados. Verifique código, e-mail, RFID ou nome duplicado."
+            mensagem: mensagemDuplicidade || "Já existe um cadastro com esses dados."
         });
     }
 
@@ -96,6 +133,26 @@ function erroServidor(res, err) {
         sucesso: false,
         mensagem: "O servidor não conseguiu concluir a operação. Tente novamente."
     });
+}
+
+function nomeNormalizado(valor) {
+    return String(valor || "").trim().replace(/\s+/g, " ");
+}
+
+function origemGifFormatoValido(valor) {
+    const origem = String(valor || "").trim();
+    if (!origem) return true;
+    if (origem.startsWith("/media/")) return !origem.includes("..");
+    try {
+        const url = new URL(origem);
+        return url.protocol === "http:" || url.protocol === "https:";
+    } catch {
+        return false;
+    }
+}
+
+function erroConflito(res, mensagem) {
+    return res.status(409).json({ sucesso: false, mensagem });
 }
 
 function validarStatusAluno(status) {
@@ -143,6 +200,84 @@ function acessoAoAlunoPermitido(req, alunoId) {
     return Boolean(req.session.aluno && String(req.session.aluno.id) === String(alunoId));
 }
 
+async function colunaExiste(tabela, coluna) {
+    const [rows] = await db.promise().query(`
+        SELECT 1
+        FROM information_schema.COLUMNS
+        WHERE TABLE_SCHEMA = DATABASE()
+          AND TABLE_NAME = ?
+          AND COLUMN_NAME = ?
+        LIMIT 1
+    `, [tabela, coluna]);
+    return rows.length > 0;
+}
+
+async function indiceExiste(tabela, indice) {
+    const [rows] = await db.promise().query(`
+        SELECT 1
+        FROM information_schema.STATISTICS
+        WHERE TABLE_SCHEMA = DATABASE()
+          AND TABLE_NAME = ?
+          AND INDEX_NAME = ?
+        LIMIT 1
+    `, [tabela, indice]);
+    return rows.length > 0;
+}
+
+async function garantirUnicidadeNomeAtivo(tabela, nomeIndice) {
+    const tabelasPermitidas = new Set(["grupos_equipamento", "aparelhos", "exercicios", "planos_treino"]);
+    if (!tabelasPermitidas.has(tabela)) throw new Error("Tabela não permitida para restrição automática.");
+
+    if (!(await colunaExiste(tabela, "nome_ativo"))) {
+        await db.promise().query(`
+            ALTER TABLE ${tabela}
+            ADD COLUMN nome_ativo VARCHAR(100)
+            GENERATED ALWAYS AS (CASE WHEN ativo = 1 THEN LOWER(TRIM(nome)) ELSE NULL END) STORED
+        `);
+    }
+
+    if (await indiceExiste(tabela, nomeIndice)) return;
+
+    const agrupamentoExtra = tabela === "planos_treino" ? ", aluno_id" : "";
+    const [duplicados] = await db.promise().query(`
+        SELECT academia_id${agrupamentoExtra}, LOWER(TRIM(nome)) AS nome_normalizado, COUNT(*) AS total
+        FROM ${tabela}
+        WHERE ativo = 1
+        GROUP BY academia_id${agrupamentoExtra}, LOWER(TRIM(nome))
+        HAVING COUNT(*) > 1
+        LIMIT 1
+    `);
+    if (duplicados.length > 0) {
+        console.warn(`[FITID] Restrição ${nomeIndice} não criada: existem duplicidades ativas em ${tabela}. Execute a auditoria SQL antes da migração.`);
+        return;
+    }
+
+    if (tabela === "planos_treino") {
+        await db.promise().query(`CREATE UNIQUE INDEX ${nomeIndice} ON ${tabela} (academia_id, aluno_id, nome_ativo)`);
+    } else {
+        await db.promise().query(`CREATE UNIQUE INDEX ${nomeIndice} ON ${tabela} (academia_id, nome_ativo)`);
+    }
+}
+
+async function garantirUnicidadeExercicioNoPlano() {
+    const nomeIndice = "uq_plano_exercicio_unico";
+    if (await indiceExiste("plano_exercicios", nomeIndice)) return;
+
+    const [duplicados] = await db.promise().query(`
+        SELECT plano_id, exercicio_id, COUNT(*) AS total
+        FROM plano_exercicios
+        GROUP BY plano_id, exercicio_id
+        HAVING COUNT(*) > 1
+        LIMIT 1
+    `);
+    if (duplicados.length > 0) {
+        console.warn(`[FITID] Restrição ${nomeIndice} não criada: há exercício repetido dentro de pelo menos um treino.`);
+        return;
+    }
+
+    await db.promise().query(`CREATE UNIQUE INDEX ${nomeIndice} ON plano_exercicios (plano_id, exercicio_id)`);
+}
+
 async function prepararBanco() {
     try {
         await db.promise().query(`ALTER TABLE usuarios MODIFY senha VARCHAR(255) NOT NULL`);
@@ -158,6 +293,18 @@ async function prepararBanco() {
             await db.promise().query(`ALTER TABLE historico ADD COLUMN tempo_execucao INT NULL AFTER fim_execucao`);
         }
 
+        const [colunasPlanoExercicios] = await db.promise().query(`
+            SELECT COLUMN_NAME FROM information_schema.COLUMNS
+            WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'plano_exercicios'
+        `);
+        const nomesPlanoExercicios = new Set(colunasPlanoExercicios.map((c) => c.COLUMN_NAME));
+        if (!nomesPlanoExercicios.has("descanso_segundos")) {
+            await db.promise().query(`
+                ALTER TABLE plano_exercicios
+                ADD COLUMN descanso_segundos INT NOT NULL DEFAULT 45 AFTER repeticoes
+            `);
+        }
+
         await db.promise().query(`
             CREATE TABLE IF NOT EXISTS sessoes_uso (
                 id INT AUTO_INCREMENT PRIMARY KEY,
@@ -171,6 +318,7 @@ async function prepararBanco() {
                 gif VARCHAR(500) NULL,
                 series INT NOT NULL,
                 repeticoes VARCHAR(20) NOT NULL,
+                descanso_segundos INT NOT NULL DEFAULT 45,
                 inicio DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
                 fim DATETIME NULL,
                 ultima_atividade DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -184,10 +332,32 @@ async function prepararBanco() {
                 FOREIGN KEY (plano_exercicio_id) REFERENCES plano_exercicios(id) ON DELETE SET NULL
             )
         `);
+
+        const [colunasSessoes] = await db.promise().query(`
+            SELECT COLUMN_NAME FROM information_schema.COLUMNS
+            WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'sessoes_uso'
+        `);
+        const nomesSessoes = new Set(colunasSessoes.map((c) => c.COLUMN_NAME));
+        if (!nomesSessoes.has("descanso_segundos")) {
+            await db.promise().query(`
+                ALTER TABLE sessoes_uso
+                ADD COLUMN descanso_segundos INT NOT NULL DEFAULT 45 AFTER repeticoes
+            `);
+        }
+
         // Versões anteriores usavam ativo=0 como remoção definitiva do aluno.
         // Para permitir inativação/reativação sem perder histórico, recuperamos esses registros
         // como cadastros visíveis, porém inativos.
         await db.promise().query(`UPDATE alunos SET ativo = 1, status = 'inativo' WHERE ativo = 0`);
+
+        // Regras descobertas na auditoria funcional de 28/10/2026.
+        // As colunas geradas permitem unicidade apenas entre registros ativos,
+        // preservando histórico e permitindo recriar um nome após remoção lógica.
+        await garantirUnicidadeNomeAtivo("grupos_equipamento", "uq_grupos_nome_ativo");
+        await garantirUnicidadeNomeAtivo("aparelhos", "uq_aparelhos_nome_ativo");
+        await garantirUnicidadeNomeAtivo("exercicios", "uq_exercicios_nome_ativo");
+        await garantirUnicidadeNomeAtivo("planos_treino", "uq_planos_nome_ativo");
+        await garantirUnicidadeExercicioNoPlano();
 
         console.log("[FITID] Estrutura complementar do banco pronta.");
     } catch (err) {
@@ -340,8 +510,14 @@ app.post("/login", async (req, res) => {
 });
 
 app.get("/usuario-logado", (req, res) => {
-    if (!req.session.usuario) return res.status(401).json({ logado: false });
-    res.json({ logado: true, usuario: req.session.usuario });
+    if (!req.session.usuario) {
+        return res.json({ logado: false });
+    }
+
+    res.json({
+        logado: true,
+        usuario: req.session.usuario
+    });
 });
 
 app.post("/logout", (req, res) => {
@@ -380,7 +556,7 @@ app.post("/login-aluno", (req, res) => {
         LIMIT 1
     `;
 
-    db.query(sql, [normalizarCodigo(codigo), rfid], (err, results) => {
+    db.query(sql, [normalizarCodigo(codigo), normalizarRfid(rfid)], (err, results) => {
         if (err) return erroServidor(res, err);
         if (results.length === 0) {
             return res.status(404).json({ sucesso: false, mensagem: "Aluno não encontrado nessa academia." });
@@ -459,7 +635,7 @@ app.get("/alunos/:id", (req, res) => {
     });
 });
 
-app.post("/alunos", exigirProfessor, (req, res) => {
+app.post("/alunos", exigirProfessor, async (req, res) => {
     const academiaId = academiaLogada(req);
     const { nome, rfid, status } = req.body;
     const statusAluno = String(status || "ativo").toLowerCase();
@@ -467,11 +643,22 @@ app.post("/alunos", exigirProfessor, (req, res) => {
     if (!nome || !rfid) return res.status(400).json({ mensagem: "Nome e RFID são obrigatórios." });
     if (!validarStatusAluno(statusAluno)) return res.status(400).json({ mensagem: "Status do aluno inválido." });
 
-    const sql = `INSERT INTO alunos (academia_id, nome, rfid, status) VALUES (?, ?, ?, ?)`;
-    db.query(sql, [academiaId, nome, rfid, statusAluno], (err, result) => {
-        if (err) return erroServidor(res, err);
+    const rfidNormalizado = normalizarRfid(rfid);
+    try {
+        const [[existente]] = await db.promise().query(
+            `SELECT id, nome FROM alunos WHERE academia_id = ? AND rfid = ? LIMIT 1`,
+            [academiaId, rfidNormalizado]
+        );
+        if (existente) return erroConflito(res, `Este RFID já está cadastrado para ${existente.nome}.`);
+
+        const [result] = await db.promise().query(
+            `INSERT INTO alunos (academia_id, nome, rfid, status) VALUES (?, ?, ?, ?)`,
+            [academiaId, nomeNormalizado(nome), rfidNormalizado, statusAluno]
+        );
         res.json({ sucesso: true, mensagem: "Aluno cadastrado com sucesso!", id: result.insertId });
-    });
+    } catch (err) {
+        return erroServidor(res, err, "Este RFID já está cadastrado para outro aluno desta academia.");
+    }
 });
 
 app.put("/alunos/:id", exigirProfessor, async (req, res) => {
@@ -484,11 +671,18 @@ app.put("/alunos/:id", exigirProfessor, async (req, res) => {
     if (!validarStatusAluno(statusAluno)) return res.status(400).json({ mensagem: "Status do aluno inválido." });
 
     try {
+        const rfidNormalizado = normalizarRfid(rfid);
+        const [[existente]] = await db.promise().query(
+            `SELECT id, nome FROM alunos WHERE academia_id = ? AND rfid = ? AND id <> ? LIMIT 1`,
+            [academiaId, rfidNormalizado, id]
+        );
+        if (existente) return erroConflito(res, `Este RFID já está cadastrado para ${existente.nome}.`);
+
         const [result] = await db.promise().query(`
             UPDATE alunos
             SET nome = ?, rfid = ?, status = ?
             WHERE id = ? AND academia_id = ? AND ativo = 1
-        `, [String(nome).trim(), String(rfid).trim(), statusAluno, id, academiaId]);
+        `, [nomeNormalizado(nome), rfidNormalizado, statusAluno, id, academiaId]);
 
         if (result.affectedRows === 0) return res.status(404).json({ mensagem: "Aluno não encontrado nesta academia." });
 
@@ -497,7 +691,7 @@ app.put("/alunos/:id", exigirProfessor, async (req, res) => {
         }
         res.json({ sucesso: true, mensagem: "Aluno atualizado!" });
     } catch (err) {
-        return erroServidor(res, err);
+        return erroServidor(res, err, "Este RFID já está cadastrado para outro aluno desta academia.");
     }
 });
 
@@ -512,6 +706,46 @@ app.delete("/alunos/:id", exigirProfessor, async (req, res) => {
         );
         if (result.affectedRows === 0) return res.status(404).json({ mensagem: "Aluno não encontrado nesta academia." });
         res.json({ sucesso: true, mensagem: "Aluno inativado. Histórico preservado e cadastro disponível para reativação." });
+    } catch (err) {
+        return erroServidor(res, err);
+    }
+});
+
+// Exclusão permanente é intencionalmente mais restrita do que a inativação.
+// Só serve para cadastros criados por engano/teste, sem qualquer sessão ou histórico.
+app.delete("/alunos/:id/permanente", exigirProfessor, async (req, res) => {
+    const academiaId = academiaLogada(req);
+    const id = req.params.id;
+
+    try {
+        const [[aluno]] = await db.promise().query(
+            `SELECT id, nome, status FROM alunos WHERE id = ? AND academia_id = ? AND ativo = 1 LIMIT 1`,
+            [id, academiaId]
+        );
+        if (!aluno) return res.status(404).json({ mensagem: "Aluno não encontrado nesta academia." });
+        if (aluno.status !== "inativo") {
+            return res.status(409).json({ mensagem: "Inative o aluno antes de solicitar a exclusão permanente." });
+        }
+
+        const [[vinculos]] = await db.promise().query(`
+            SELECT
+                (SELECT COUNT(*) FROM historico WHERE aluno_id = ? AND academia_id = ?) AS historico,
+                (SELECT COUNT(*) FROM sessoes_uso WHERE aluno_id = ? AND academia_id = ?) AS sessoes,
+                (SELECT COUNT(*) FROM planos_treino WHERE aluno_id = ? AND academia_id = ?) AS planos
+        `, [id, academiaId, id, academiaId, id, academiaId]);
+
+        if (Number(vinculos.historico) > 0 || Number(vinculos.sessoes) > 0 || Number(vinculos.planos) > 0) {
+            return res.status(409).json({
+                mensagem: "Este aluno possui treino, sessão ou histórico vinculado e deve permanecer apenas inativo para preservar os registros."
+            });
+        }
+
+        const [result] = await db.promise().query(
+            `DELETE FROM alunos WHERE id = ? AND academia_id = ? AND status = 'inativo' AND ativo = 1`,
+            [id, academiaId]
+        );
+        if (result.affectedRows === 0) return res.status(409).json({ mensagem: "O aluno não pôde ser excluído permanentemente." });
+        res.json({ sucesso: true, mensagem: "Cadastro de aluno excluído permanentemente." });
     } catch (err) {
         return erroServidor(res, err);
     }
@@ -537,32 +771,54 @@ app.get("/grupos-equipamento", exigirProfessor, (req, res) => {
     });
 });
 
-app.post("/grupos-equipamento", exigirProfessor, (req, res) => {
+app.post("/grupos-equipamento", exigirProfessor, async (req, res) => {
     const academiaId = academiaLogada(req);
     const { nome } = req.body;
 
     if (!nome) return res.status(400).json({ mensagem: "Nome do grupo é obrigatório." });
 
-    const sql = `INSERT INTO grupos_equipamento (academia_id, nome) VALUES (?, ?)`;
-    db.query(sql, [academiaId, nome.trim()], (err, result) => {
-        if (err) return erroServidor(res, err);
+    const nomeLimpo = nomeNormalizado(nome);
+    try {
+        const [[existente]] = await db.promise().query(
+            `SELECT id FROM grupos_equipamento WHERE academia_id = ? AND LOWER(TRIM(nome)) = LOWER(?) AND ativo = 1 LIMIT 1`,
+            [academiaId, nomeLimpo]
+        );
+        if (existente) return erroConflito(res, "Já existe um grupo ativo com esse nome nesta academia.");
+
+        const [result] = await db.promise().query(
+            `INSERT INTO grupos_equipamento (academia_id, nome) VALUES (?, ?)`,
+            [academiaId, nomeLimpo]
+        );
         res.json({ sucesso: true, mensagem: "Grupo cadastrado!", id: result.insertId });
-    });
+    } catch (err) {
+        return erroServidor(res, err, "Já existe um grupo com esse nome nesta academia.");
+    }
 });
 
-app.put("/grupos-equipamento/:id", exigirProfessor, (req, res) => {
+app.put("/grupos-equipamento/:id", exigirProfessor, async (req, res) => {
     const academiaId = academiaLogada(req);
     const { id } = req.params;
     const { nome } = req.body;
 
     if (!nome) return res.status(400).json({ mensagem: "Nome do grupo é obrigatório." });
 
-    const sql = `UPDATE grupos_equipamento SET nome = ? WHERE id = ? AND academia_id = ? AND ativo = 1`;
-    db.query(sql, [nome.trim(), id, academiaId], (err, result) => {
-        if (err) return erroServidor(res, err);
+    const nomeLimpo = nomeNormalizado(nome);
+    try {
+        const [[existente]] = await db.promise().query(
+            `SELECT id FROM grupos_equipamento WHERE academia_id = ? AND LOWER(TRIM(nome)) = LOWER(?) AND id <> ? AND ativo = 1 LIMIT 1`,
+            [academiaId, nomeLimpo, id]
+        );
+        if (existente) return erroConflito(res, "Já existe outro grupo ativo com esse nome nesta academia.");
+
+        const [result] = await db.promise().query(
+            `UPDATE grupos_equipamento SET nome = ? WHERE id = ? AND academia_id = ? AND ativo = 1`,
+            [nomeLimpo, id, academiaId]
+        );
         if (result.affectedRows === 0) return res.status(404).json({ mensagem: "Grupo não encontrado nesta academia." });
         res.json({ sucesso: true, mensagem: "Grupo atualizado!" });
-    });
+    } catch (err) {
+        return erroServidor(res, err, "Já existe um grupo com esse nome nesta academia.");
+    }
 });
 
 app.delete("/grupos-equipamento/:id", exigirProfessor, (req, res) => {
@@ -627,40 +883,52 @@ app.post("/aparelhos", exigirProfessor, async (req, res) => {
     }
 
     try {
+        const nomeLimpo = nomeNormalizado(nome);
         const [grupos] = await db.promise().query(
             `SELECT id FROM grupos_equipamento WHERE id = ? AND academia_id = ? AND ativo = 1 LIMIT 1`,
             [grupo_id, academiaId]
         );
         if (grupos.length === 0) return res.status(400).json({ mensagem: "Grupo não pertence a esta academia." });
 
+        const [[existente]] = await db.promise().query(
+            `SELECT id FROM aparelhos WHERE academia_id = ? AND LOWER(TRIM(nome)) = LOWER(?) AND ativo = 1 LIMIT 1`,
+            [academiaId, nomeLimpo]
+        );
+        if (existente) return erroConflito(res, "Já existe um aparelho ativo com esse nome nesta academia.");
+
         const [result] = await db.promise().query(
             `INSERT INTO aparelhos (academia_id, grupo_id, nome, status) VALUES (?, ?, ?, ?)`,
-            [academiaId, grupo_id, String(nome).trim(), statusInicial]
+            [academiaId, grupo_id, nomeLimpo, statusInicial]
         );
         io.emit("atualizar-aparelhos");
         io.emit("atualizar-dashboard");
         res.json({ sucesso: true, mensagem: "Aparelho cadastrado com sucesso!", id: result.insertId });
     } catch (err) {
-        return erroServidor(res, err);
+        return erroServidor(res, err, "Já existe um aparelho ativo com esse nome nesta academia.");
     }
 });
 
 app.get("/aparelhos-publicos/:codigo", (req, res) => {
     const codigo = normalizarCodigo(req.params.codigo);
-    const sql = `
-        SELECT aparelhos.id, aparelhos.nome, aparelhos.grupo_id, grupos_equipamento.nome AS grupo_nome, aparelhos.status
-        FROM aparelhos
-        JOIN academias ON academias.id = aparelhos.academia_id
-        JOIN grupos_equipamento ON grupos_equipamento.id = aparelhos.grupo_id
-        WHERE academias.codigo = ?
-        AND aparelhos.ativo = 1
-        ORDER BY grupos_equipamento.nome, aparelhos.nome
-    `;
+    db.query(`SELECT id FROM academias WHERE codigo = ? LIMIT 1`, [codigo], (errAcademia, academias) => {
+        if (errAcademia) return erroServidor(res, errAcademia);
+        if (academias.length === 0) return res.status(404).json({ mensagem: "Academia não encontrada. Verifique o código informado." });
 
-    db.query(sql, [codigo], (err, results) => {
-        if (err) return erroServidor(res, err);
-        res.setHeader("X-FITID-Updated-At", new Date().toISOString());
-        res.json(results);
+        const sql = `
+            SELECT aparelhos.id, aparelhos.nome, aparelhos.grupo_id, grupos_equipamento.nome AS grupo_nome, aparelhos.status
+            FROM aparelhos
+            JOIN academias ON academias.id = aparelhos.academia_id
+            JOIN grupos_equipamento ON grupos_equipamento.id = aparelhos.grupo_id
+            WHERE academias.codigo = ?
+            AND aparelhos.ativo = 1
+            ORDER BY grupos_equipamento.nome, aparelhos.nome
+        `;
+
+        db.query(sql, [codigo], (err, results) => {
+            if (err) return erroServidor(res, err);
+            res.setHeader("X-FITID-Updated-At", new Date().toISOString());
+            res.json(results);
+        });
     });
 });
 
@@ -678,11 +946,18 @@ app.put("/aparelhos/:id", exigirProfessor, async (req, res) => {
     }
 
     try {
+        const nomeLimpo = nomeNormalizado(nome);
         const [[grupo]] = await db.promise().query(
             `SELECT id FROM grupos_equipamento WHERE id = ? AND academia_id = ? AND ativo = 1 LIMIT 1`,
             [grupo_id, academiaId]
         );
         if (!grupo) return res.status(400).json({ mensagem: "Grupo não pertence a esta academia." });
+
+        const [[existente]] = await db.promise().query(
+            `SELECT id FROM aparelhos WHERE academia_id = ? AND LOWER(TRIM(nome)) = LOWER(?) AND id <> ? AND ativo = 1 LIMIT 1`,
+            [academiaId, nomeLimpo, id]
+        );
+        if (existente) return erroConflito(res, "Já existe outro aparelho ativo com esse nome nesta academia.");
 
         const [[sessao]] = await db.promise().query(
             `SELECT id FROM sessoes_uso WHERE aparelho_id = ? AND academia_id = ? AND status = 'em_andamento' LIMIT 1`,
@@ -694,14 +969,14 @@ app.put("/aparelhos/:id", exigirProfessor, async (req, res) => {
 
         const [result] = await db.promise().query(
             `UPDATE aparelhos SET nome = ?, grupo_id = ?, status = ? WHERE id = ? AND academia_id = ? AND ativo = 1`,
-            [String(nome).trim(), grupo_id, statusAparelho, id, academiaId]
+            [nomeLimpo, grupo_id, statusAparelho, id, academiaId]
         );
         if (result.affectedRows === 0) return res.status(404).json({ mensagem: "Aparelho não encontrado nesta academia." });
         io.emit("atualizar-aparelhos");
         io.emit("atualizar-dashboard");
         res.json({ sucesso: true, mensagem: "Aparelho atualizado!" });
     } catch (err) {
-        return erroServidor(res, err);
+        return erroServidor(res, err, "Já existe um aparelho ativo com esse nome nesta academia.");
     }
 });
 
@@ -751,70 +1026,134 @@ app.get("/exercicios", exigirProfessor, (req, res) => {
     });
 });
 
-app.post("/exercicios", exigirProfessor, (req, res) => {
+app.post("/exercicios", exigirProfessor, async (req, res) => {
     const academiaId = academiaLogada(req);
     const { nome, grupo_id, gif, descricao } = req.body;
 
     if (!nome || !grupo_id) {
         return res.status(400).json({ mensagem: "Nome do exercício e grupo compatível são obrigatórios." });
     }
+    if (!origemGifFormatoValido(gif)) {
+        return res.status(400).json({ mensagem: "Informe uma URL http/https válida para o GIF ou um caminho /media/... do backend." });
+    }
 
-    db.query(
-        `SELECT id FROM grupos_equipamento WHERE id = ? AND academia_id = ? AND ativo = 1 LIMIT 1`,
-        [grupo_id, academiaId],
-        (errGrupo, grupos) => {
-            if (errGrupo) return erroServidor(res, errGrupo);
-            if (grupos.length === 0) return res.status(400).json({ mensagem: "Grupo não pertence a esta academia." });
+    const nomeLimpo = nomeNormalizado(nome);
+    try {
+        const [grupos] = await db.promise().query(
+            `SELECT id FROM grupos_equipamento WHERE id = ? AND academia_id = ? AND ativo = 1 LIMIT 1`,
+            [grupo_id, academiaId]
+        );
+        if (grupos.length === 0) return res.status(400).json({ mensagem: "Grupo não pertence a esta academia." });
 
-            const sql = `INSERT INTO exercicios (academia_id, grupo_id, nome, gif, descricao) VALUES (?, ?, ?, ?, ?)`;
-            db.query(sql, [academiaId, grupo_id, nome, gif || null, descricao || null], (err, result) => {
-                if (err) return erroServidor(res, err);
-                res.json({ sucesso: true, mensagem: "Exercício cadastrado na biblioteca!", id: result.insertId });
-            });
-        }
-    );
+        const [[existente]] = await db.promise().query(
+            `SELECT id FROM exercicios WHERE academia_id = ? AND LOWER(TRIM(nome)) = LOWER(?) AND ativo = 1 LIMIT 1`,
+            [academiaId, nomeLimpo]
+        );
+        if (existente) return erroConflito(res, "Já existe um exercício ativo com esse nome nesta academia.");
+
+        const [result] = await db.promise().query(
+            `INSERT INTO exercicios (academia_id, grupo_id, nome, gif, descricao) VALUES (?, ?, ?, ?, ?)`,
+            [academiaId, grupo_id, nomeLimpo, String(gif || '').trim() || null, String(descricao || '').trim() || null]
+        );
+        res.json({ sucesso: true, mensagem: "Exercício cadastrado na biblioteca!", id: result.insertId });
+    } catch (err) {
+        return erroServidor(res, err, "Já existe um exercício ativo com esse nome nesta academia.");
+    }
 });
 
-app.put("/exercicios/:id", exigirProfessor, (req, res) => {
+app.put("/exercicios/:id", exigirProfessor, async (req, res) => {
     const academiaId = academiaLogada(req);
     const id = req.params.id;
     const { nome, grupo_id, gif, descricao } = req.body;
 
     if (!nome || !grupo_id) return res.status(400).json({ mensagem: "Nome do exercício e grupo compatível são obrigatórios." });
+    if (!origemGifFormatoValido(gif)) {
+        return res.status(400).json({ mensagem: "Informe uma URL http/https válida para o GIF ou um caminho /media/... do backend." });
+    }
 
-    db.query(
-        `SELECT id FROM grupos_equipamento WHERE id = ? AND academia_id = ? AND ativo = 1 LIMIT 1`,
-        [grupo_id, academiaId],
-        (errGrupo, grupos) => {
-            if (errGrupo) return erroServidor(res, errGrupo);
-            if (grupos.length === 0) return res.status(400).json({ mensagem: "Grupo não pertence a esta academia." });
+    const nomeLimpo = nomeNormalizado(nome);
+    try {
+        const [grupos] = await db.promise().query(
+            `SELECT id FROM grupos_equipamento WHERE id = ? AND academia_id = ? AND ativo = 1 LIMIT 1`,
+            [grupo_id, academiaId]
+        );
+        if (grupos.length === 0) return res.status(400).json({ mensagem: "Grupo não pertence a esta academia." });
 
-            const sql = `
-                UPDATE exercicios
-                SET nome = ?, grupo_id = ?, gif = ?, descricao = ?
-                WHERE id = ?
-                AND academia_id = ?
-                AND ativo = 1
-            `;
-            db.query(sql, [nome, grupo_id, gif || null, descricao || null, id, academiaId], (err, result) => {
-                if (err) return erroServidor(res, err);
-                if (result.affectedRows === 0) return res.status(404).json({ mensagem: "Exercício não encontrado nesta academia." });
-                res.json({ sucesso: true, mensagem: "Exercício atualizado!" });
-            });
-        }
-    );
+        const [[existente]] = await db.promise().query(
+            `SELECT id FROM exercicios WHERE academia_id = ? AND LOWER(TRIM(nome)) = LOWER(?) AND id <> ? AND ativo = 1 LIMIT 1`,
+            [academiaId, nomeLimpo, id]
+        );
+        if (existente) return erroConflito(res, "Já existe outro exercício ativo com esse nome nesta academia.");
+
+        const [result] = await db.promise().query(`
+            UPDATE exercicios
+            SET nome = ?, grupo_id = ?, gif = ?, descricao = ?
+            WHERE id = ?
+            AND academia_id = ?
+            AND ativo = 1
+        `, [nomeLimpo, grupo_id, String(gif || '').trim() || null, String(descricao || '').trim() || null, id, academiaId]);
+
+        if (result.affectedRows === 0) return res.status(404).json({ mensagem: "Exercício não encontrado nesta academia." });
+        res.json({ sucesso: true, mensagem: "Exercício atualizado!" });
+    } catch (err) {
+        return erroServidor(res, err, "Já existe um exercício ativo com esse nome nesta academia.");
+    }
 });
 
-app.delete("/exercicios/:id", exigirProfessor, (req, res) => {
+app.delete("/exercicios/:id", exigirProfessor, async (req, res) => {
     const academiaId = academiaLogada(req);
     const id = req.params.id;
-    const sql = `UPDATE exercicios SET ativo = 0 WHERE id = ? AND academia_id = ? AND ativo = 1`;
 
-    db.query(sql, [id, academiaId], (err, result) => {
-        if (err) return erroServidor(res, err);
+    try {
+        const [[usoAtivo]] = await db.promise().query(`
+            SELECT COUNT(*) AS total
+            FROM plano_exercicios pe
+            JOIN planos_treino pt ON pt.id = pe.plano_id AND pt.academia_id = pe.academia_id
+            WHERE pe.academia_id = ? AND pe.exercicio_id = ? AND pt.ativo = 1
+        `, [academiaId, id]);
+
+        if (Number(usoAtivo.total) > 0) {
+            return res.status(409).json({
+                mensagem: "Este exercício está em um treino ativo. Remova-o do treino antes de retirá-lo da biblioteca."
+            });
+        }
+
+        const [result] = await db.promise().query(
+            `UPDATE exercicios SET ativo = 0 WHERE id = ? AND academia_id = ? AND ativo = 1`,
+            [id, academiaId]
+        );
         if (result.affectedRows === 0) return res.status(404).json({ mensagem: "Exercício não encontrado nesta academia." });
-        res.json({ sucesso: true, mensagem: "Exercício removido da biblioteca ativa." });
-    });
+        res.json({ sucesso: true, mensagem: "Exercício removido da biblioteca ativa. Treinos e históricos anteriores permanecem preservados." });
+    } catch (err) {
+        return erroServidor(res, err);
+    }
+});
+
+// Entrega o GIF ao protótipo pela própria rede local do FITID.
+// Se o cadastro usa uma URL externa, o backend faz o download e mantém cache em disco.
+// Isso evita que a ESP32 precise lidar com HTTPS/TLS de sites terceiros.
+app.get("/midia/exercicios/:id/gif", async (req, res) => {
+    const id = Number(req.params.id);
+    if (!Number.isInteger(id) || id <= 0) return res.status(400).json({ mensagem: "Exercício inválido." });
+
+    try {
+        const [[exercicio]] = await db.promise().query(
+            `SELECT id, gif FROM exercicios WHERE id = ? AND ativo = 1 LIMIT 1`,
+            [id]
+        );
+        if (!exercicio) return res.status(404).json({ mensagem: "Exercício não encontrado." });
+        if (!String(exercicio.gif || '').trim()) return res.status(404).json({ mensagem: "Este exercício não possui GIF cadastrado." });
+
+        const resultado = await obterGif(exercicio.gif);
+        res.setHeader("Content-Type", "image/gif");
+        res.setHeader("Content-Length", resultado.buffer.length);
+        res.setHeader("Cache-Control", "public, max-age=3600");
+        res.setHeader("X-FITID-GIF-Cache", resultado.origemCache);
+        res.send(resultado.buffer);
+    } catch (err) {
+        console.error(`[FITID] Falha ao obter GIF do exercício ${id}:`, err.message);
+        return res.status(502).json({ mensagem: "Não foi possível carregar o GIF deste exercício. Verifique a URL cadastrada ou o cache do backend." });
+    }
 });
 
 // =============================
@@ -841,45 +1180,70 @@ app.get("/planos-treino", exigirProfessor, (req, res) => {
     });
 });
 
-app.post("/planos-treino", exigirProfessor, (req, res) => {
+app.post("/planos-treino", exigirProfessor, async (req, res) => {
     const academiaId = academiaLogada(req);
     const { aluno_id, nome, objetivo } = req.body;
 
     if (!aluno_id || !nome) return res.status(400).json({ mensagem: "Aluno e nome do treino são obrigatórios." });
 
-    const sqlAluno = `SELECT id FROM alunos WHERE id = ? AND academia_id = ? AND ativo = 1 LIMIT 1`;
-    db.query(sqlAluno, [aluno_id, academiaId], (errAluno, alunos) => {
-        if (errAluno) return erroServidor(res, errAluno);
-        if (alunos.length === 0) return res.status(400).json({ mensagem: "Aluno não pertence a esta academia." });
+    const nomeLimpo = nomeNormalizado(nome);
+    try {
+        const [alunos] = await db.promise().query(
+            `SELECT id FROM alunos WHERE id = ? AND academia_id = ? AND ativo = 1 AND status = 'ativo' LIMIT 1`,
+            [aluno_id, academiaId]
+        );
+        if (alunos.length === 0) return res.status(400).json({ mensagem: "Selecione um aluno ativo desta academia." });
 
-        const sql = `INSERT INTO planos_treino (academia_id, aluno_id, nome, objetivo) VALUES (?, ?, ?, ?)`;
-        db.query(sql, [academiaId, aluno_id, nome, objetivo || null], (err, result) => {
-            if (err) return erroServidor(res, err);
-            res.json({ sucesso: true, mensagem: "Treino cadastrado para o aluno!", id: result.insertId });
-        });
-    });
+        const [[existente]] = await db.promise().query(
+            `SELECT id FROM planos_treino WHERE academia_id = ? AND aluno_id = ? AND LOWER(TRIM(nome)) = LOWER(?) AND ativo = 1 LIMIT 1`,
+            [academiaId, aluno_id, nomeLimpo]
+        );
+        if (existente) return erroConflito(res, "Este aluno já possui um treino ativo com esse nome.");
+
+        const [result] = await db.promise().query(
+            `INSERT INTO planos_treino (academia_id, aluno_id, nome, objetivo) VALUES (?, ?, ?, ?)`,
+            [academiaId, aluno_id, nomeLimpo, String(objetivo || '').trim() || null]
+        );
+        res.json({ sucesso: true, mensagem: "Treino cadastrado para o aluno!", id: result.insertId });
+    } catch (err) {
+        return erroServidor(res, err, "Este aluno já possui um treino ativo com esse nome.");
+    }
 });
 
-app.put("/planos-treino/:id", exigirProfessor, (req, res) => {
+app.put("/planos-treino/:id", exigirProfessor, async (req, res) => {
     const academiaId = academiaLogada(req);
     const id = req.params.id;
     const { nome, objetivo } = req.body;
 
     if (!nome) return res.status(400).json({ mensagem: "Nome do treino é obrigatório." });
 
-    const sql = `
-        UPDATE planos_treino
-        SET nome = ?, objetivo = ?
-        WHERE id = ?
-        AND academia_id = ?
-        AND ativo = 1
-    `;
+    const nomeLimpo = nomeNormalizado(nome);
+    try {
+        const [[plano]] = await db.promise().query(
+            `SELECT aluno_id FROM planos_treino WHERE id = ? AND academia_id = ? AND ativo = 1 LIMIT 1`,
+            [id, academiaId]
+        );
+        if (!plano) return res.status(404).json({ mensagem: "Treino não encontrado nesta academia." });
 
-    db.query(sql, [nome, objetivo || null, id, academiaId], (err, result) => {
-        if (err) return erroServidor(res, err);
+        const [[existente]] = await db.promise().query(
+            `SELECT id FROM planos_treino WHERE academia_id = ? AND aluno_id = ? AND LOWER(TRIM(nome)) = LOWER(?) AND id <> ? AND ativo = 1 LIMIT 1`,
+            [academiaId, plano.aluno_id, nomeLimpo, id]
+        );
+        if (existente) return erroConflito(res, "Este aluno já possui outro treino ativo com esse nome.");
+
+        const [result] = await db.promise().query(`
+            UPDATE planos_treino
+            SET nome = ?, objetivo = ?
+            WHERE id = ?
+            AND academia_id = ?
+            AND ativo = 1
+        `, [nomeLimpo, String(objetivo || '').trim() || null, id, academiaId]);
+
         if (result.affectedRows === 0) return res.status(404).json({ mensagem: "Treino não encontrado nesta academia." });
         res.json({ sucesso: true, mensagem: "Treino atualizado!" });
-    });
+    } catch (err) {
+        return erroServidor(res, err, "Este aluno já possui outro treino ativo com esse nome.");
+    }
 });
 
 app.delete("/planos-treino/:id", exigirProfessor, (req, res) => {
@@ -908,7 +1272,7 @@ app.get("/treinos", exigirProfessor, (req, res) => {
                exercicios.id AS exercicio_id, exercicios.nome AS exercicio,
                exercicios.grupo_id, grupos_equipamento.nome AS grupo_nome,
                exercicios.gif, plano_exercicios.series, plano_exercicios.repeticoes,
-               plano_exercicios.ordem
+               plano_exercicios.descanso_segundos, plano_exercicios.ordem
         FROM plano_exercicios
         JOIN planos_treino ON planos_treino.id = plano_exercicios.plano_id
         JOIN alunos ON alunos.id = planos_treino.aluno_id
@@ -944,7 +1308,7 @@ app.get("/alunos/:id/treinos", (req, res) => {
                exercicios.id AS exercicio_id, exercicios.nome AS exercicio,
                exercicios.grupo_id, grupos_equipamento.nome AS grupo_nome,
                exercicios.gif, plano_exercicios.series, plano_exercicios.repeticoes,
-               plano_exercicios.ordem
+               plano_exercicios.descanso_segundos, plano_exercicios.ordem
         FROM plano_exercicios
         JOIN planos_treino ON planos_treino.id = plano_exercicios.plano_id
         JOIN exercicios ON exercicios.id = plano_exercicios.exercicio_id
@@ -962,67 +1326,116 @@ app.get("/alunos/:id/treinos", (req, res) => {
     });
 });
 
-app.post("/treinos", exigirProfessor, (req, res) => {
+app.post("/treinos", exigirProfessor, async (req, res) => {
     const academiaId = academiaLogada(req);
-    const { plano_id, exercicio_id, series, repeticoes, ordem } = req.body;
+    const { plano_id, exercicio_id, series, repeticoes, descanso_segundos, ordem } = req.body;
 
-    if (!plano_id || !exercicio_id || !series || !repeticoes) {
-        return res.status(400).json({ mensagem: "Treino, exercício, séries e repetições são obrigatórios." });
+    const planoId = Number(plano_id);
+    const exercicioId = Number(exercicio_id);
+    const seriesNumero = Number(series);
+    const repeticoesNumero = Number(repeticoes);
+    const descansoNumero = Number(descanso_segundos ?? 45);
+    const ordemNumero = Number(ordem ?? 1);
+
+    if (![planoId, exercicioId, seriesNumero, repeticoesNumero, descansoNumero, ordemNumero].every(Number.isFinite)
+        || !Number.isInteger(planoId) || planoId <= 0
+        || !Number.isInteger(exercicioId) || exercicioId <= 0
+        || !Number.isInteger(seriesNumero) || seriesNumero <= 0
+        || !Number.isInteger(repeticoesNumero) || repeticoesNumero <= 0
+        || !Number.isInteger(descansoNumero) || descansoNumero < 0 || descansoNumero > 600
+        || !Number.isInteger(ordemNumero) || ordemNumero <= 0) {
+        return res.status(400).json({ mensagem: "Informe treino/exercício válidos, séries e repetições maiores que zero, descanso entre 0 e 600 segundos e ordem maior que zero." });
     }
 
-    const sqlConfere = `
-        SELECT planos_treino.id AS plano_id, exercicios.id AS exercicio_id
-        FROM planos_treino
-        JOIN exercicios ON exercicios.academia_id = planos_treino.academia_id
-        WHERE planos_treino.id = ?
-        AND exercicios.id = ?
-        AND planos_treino.academia_id = ?
-        AND planos_treino.ativo = 1
-        AND exercicios.ativo = 1
-        LIMIT 1
-    `;
+    try {
+        const [dados] = await db.promise().query(`
+            SELECT planos_treino.id AS plano_id, exercicios.id AS exercicio_id
+            FROM planos_treino
+            JOIN alunos ON alunos.id = planos_treino.aluno_id AND alunos.academia_id = planos_treino.academia_id
+            JOIN exercicios ON exercicios.academia_id = planos_treino.academia_id
+            WHERE planos_treino.id = ?
+            AND exercicios.id = ?
+            AND planos_treino.academia_id = ?
+            AND planos_treino.ativo = 1
+            AND alunos.ativo = 1
+            AND alunos.status = 'ativo'
+            AND exercicios.ativo = 1
+            LIMIT 1
+        `, [planoId, exercicioId, academiaId]);
+        if (dados.length === 0) return res.status(400).json({ mensagem: "Treino/exercício inválido ou aluno inativo. Reative o aluno antes de alterar sua montagem de treino." });
 
-    db.query(sqlConfere, [plano_id, exercicio_id, academiaId], (errConfere, dados) => {
-        if (errConfere) return erroServidor(res, errConfere);
-        if (dados.length === 0) return res.status(400).json({ mensagem: "Treino ou exercício não pertence a esta academia." });
+        const [[existente]] = await db.promise().query(
+            `SELECT id FROM plano_exercicios WHERE plano_id = ? AND exercicio_id = ? LIMIT 1`,
+            [planoId, exercicioId]
+        );
+        if (existente) return erroConflito(res, "Este exercício já faz parte deste treino. Edite o item existente em vez de adicioná-lo novamente.");
 
-        const sql = `
-            INSERT INTO plano_exercicios (academia_id, plano_id, exercicio_id, series, repeticoes, ordem)
-            VALUES (?, ?, ?, ?, ?, ?)
-        `;
-        db.query(sql, [academiaId, plano_id, exercicio_id, series, repeticoes, ordem || 1], (err, result) => {
-            if (err) return erroServidor(res, err);
-            res.json({ sucesso: true, mensagem: "Exercício adicionado ao treino!", id: result.insertId });
-        });
-    });
+        const [result] = await db.promise().query(`
+            INSERT INTO plano_exercicios (academia_id, plano_id, exercicio_id, series, repeticoes, descanso_segundos, ordem)
+            VALUES (?, ?, ?, ?, ?, ?, ?)
+        `, [academiaId, planoId, exercicioId, seriesNumero, repeticoesNumero, descansoNumero, ordemNumero]);
+        res.json({ sucesso: true, mensagem: "Exercício adicionado ao treino!", id: result.insertId });
+    } catch (err) {
+        return erroServidor(res, err, "Este exercício já faz parte deste treino.");
+    }
 });
 
-app.put("/treinos/:id", exigirProfessor, (req, res) => {
+app.put("/treinos/:id", exigirProfessor, async (req, res) => {
     const academiaId = academiaLogada(req);
     const id = req.params.id;
-    const { exercicio_id, series, repeticoes, ordem } = req.body;
+    const { exercicio_id, series, repeticoes, descanso_segundos, ordem } = req.body;
 
-    if (!exercicio_id || !series || !repeticoes) {
-        return res.status(400).json({ mensagem: "Exercício, séries e repetições são obrigatórios." });
+    const exercicioId = Number(exercicio_id);
+    const seriesNumero = Number(series);
+    const repeticoesNumero = Number(repeticoes);
+    const descansoNumero = Number(descanso_segundos ?? 45);
+    const ordemNumero = Number(ordem ?? 1);
+
+    if (![exercicioId, seriesNumero, repeticoesNumero, descansoNumero, ordemNumero].every(Number.isFinite)
+        || !Number.isInteger(exercicioId) || exercicioId <= 0
+        || !Number.isInteger(seriesNumero) || seriesNumero <= 0
+        || !Number.isInteger(repeticoesNumero) || repeticoesNumero <= 0
+        || !Number.isInteger(descansoNumero) || descansoNumero < 0 || descansoNumero > 600
+        || !Number.isInteger(ordemNumero) || ordemNumero <= 0) {
+        return res.status(400).json({ mensagem: "Informe exercício válido, séries e repetições maiores que zero, descanso entre 0 e 600 segundos e ordem maior que zero." });
     }
 
-    const sqlExercicio = `SELECT id FROM exercicios WHERE id = ? AND academia_id = ? AND ativo = 1 LIMIT 1`;
-    db.query(sqlExercicio, [exercicio_id, academiaId], (errExercicio, exercicios) => {
-        if (errExercicio) return erroServidor(res, errExercicio);
+    try {
+        const [exercicios] = await db.promise().query(
+            `SELECT id FROM exercicios WHERE id = ? AND academia_id = ? AND ativo = 1 LIMIT 1`,
+            [exercicioId, academiaId]
+        );
         if (exercicios.length === 0) return res.status(400).json({ mensagem: "Exercício não pertence a esta academia." });
 
-        const sql = `
+        const [[itemAtual]] = await db.promise().query(`
+            SELECT pe.plano_id
+            FROM plano_exercicios pe
+            JOIN planos_treino pt ON pt.id = pe.plano_id AND pt.academia_id = pe.academia_id
+            JOIN alunos a ON a.id = pt.aluno_id AND a.academia_id = pt.academia_id
+            WHERE pe.id = ? AND pe.academia_id = ?
+              AND pt.ativo = 1 AND a.ativo = 1 AND a.status = 'ativo'
+            LIMIT 1
+        `, [id, academiaId]);
+        if (!itemAtual) return res.status(409).json({ mensagem: "Este item pertence a um treino indisponível ou a um aluno inativo. Reative o aluno antes de editar a montagem." });
+
+        const [[duplicado]] = await db.promise().query(
+            `SELECT id FROM plano_exercicios WHERE plano_id = ? AND exercicio_id = ? AND id <> ? LIMIT 1`,
+            [itemAtual.plano_id, exercicioId, id]
+        );
+        if (duplicado) return erroConflito(res, "Este exercício já faz parte deste treino.");
+
+        const [result] = await db.promise().query(`
             UPDATE plano_exercicios
-            SET exercicio_id = ?, series = ?, repeticoes = ?, ordem = ?
+            SET exercicio_id = ?, series = ?, repeticoes = ?, descanso_segundos = ?, ordem = ?
             WHERE id = ?
             AND academia_id = ?
-        `;
-        db.query(sql, [exercicio_id, series, repeticoes, ordem || 1, id, academiaId], (err, result) => {
-            if (err) return erroServidor(res, err);
-            if (result.affectedRows === 0) return res.status(404).json({ mensagem: "Item do treino não encontrado nesta academia." });
-            res.json({ sucesso: true, mensagem: "Exercício do treino atualizado!" });
-        });
-    });
+        `, [exercicioId, seriesNumero, repeticoesNumero, descansoNumero, ordemNumero, id, academiaId]);
+
+        if (result.affectedRows === 0) return res.status(404).json({ mensagem: "Item do treino não encontrado nesta academia." });
+        res.json({ sucesso: true, mensagem: "Exercício do treino atualizado!" });
+    } catch (err) {
+        return erroServidor(res, err, "Este exercício já faz parte deste treino.");
+    }
 });
 
 app.delete("/treinos/:id", exigirProfessor, (req, res) => {
@@ -1122,7 +1535,7 @@ async function encerrarSessoesDoAluno(alunoId, academiaId, status = "cancelado")
 app.get("/dispositivo/:codigo/:aparelhoId/:rfid", async (req, res) => {
     const codigo = normalizarCodigo(req.params.codigo);
     const aparelhoId = Number(req.params.aparelhoId);
-    const rfid = String(req.params.rfid || "").trim();
+    const rfid = normalizarRfid(req.params.rfid);
     if (!codigo || !aparelhoId || !rfid) return res.status(400).json({ mensagem: "Dados de identificação incompletos." });
 
     await encerrarSessoesExpiradas();
@@ -1180,7 +1593,8 @@ app.get("/dispositivo/:codigo/:aparelhoId/:rfid", async (req, res) => {
 
         const [treinos] = await connection.query(`
             SELECT pt.id AS plano_id, pt.nome AS plano_nome, pe.id AS plano_exercicio_id,
-                   e.nome AS exercicio, e.gif, pe.series, pe.repeticoes, pe.ordem
+                   e.id AS exercicio_id, e.nome AS exercicio, e.gif,
+                   pe.series, pe.repeticoes, pe.descanso_segundos, pe.ordem
             FROM planos_treino pt
             JOIN plano_exercicios pe ON pe.plano_id = pt.id AND pe.academia_id = pt.academia_id
             JOIN exercicios e ON e.id = pe.exercicio_id AND e.academia_id = pt.academia_id
@@ -1198,10 +1612,25 @@ app.get("/dispositivo/:codigo/:aparelhoId/:rfid", async (req, res) => {
 
         await connection.query(`
             INSERT INTO sessoes_uso
-            (token, academia_id, aluno_id, aparelho_id, plano_exercicio_id, plano_nome, exercicio, gif, series, repeticoes)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            (token, academia_id, aluno_id, aparelho_id, plano_exercicio_id, plano_nome, exercicio, gif, series, repeticoes, descanso_segundos)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         `, [token, aparelho.academia_id, aluno.aluno_id, aparelho.aparelho_id, treino.plano_exercicio_id,
-            treino.plano_nome, treino.exercicio, treino.gif || null, treino.series, String(treino.repeticoes)]);
+            treino.plano_nome, treino.exercicio, treino.gif || null, treino.series, String(treino.repeticoes), treino.descanso_segundos]);
+
+        const [proximos] = await connection.query(`
+            SELECT e2.nome AS proximo_exercicio, g2.nome AS proximo_grupo_nome,
+                   pe2.ordem AS proxima_ordem
+            FROM plano_exercicios pe2
+            JOIN exercicios e2 ON e2.id = pe2.exercicio_id AND e2.academia_id = pe2.academia_id
+            JOIN grupos_equipamento g2 ON g2.id = e2.grupo_id AND g2.academia_id = e2.academia_id
+            WHERE pe2.plano_id = ?
+              AND pe2.academia_id = ?
+              AND e2.ativo = 1
+              AND (pe2.ordem > ? OR (pe2.ordem = ? AND pe2.id > ?))
+            ORDER BY pe2.ordem ASC, pe2.id ASC
+            LIMIT 1
+        `, [treino.plano_id, aparelho.academia_id, treino.ordem, treino.ordem, treino.plano_exercicio_id]);
+        const proximo = proximos[0] || null;
 
         await connection.query(`UPDATE aparelhos SET status = 'ocupado' WHERE id = ? AND status = 'livre'`, [aparelho.aparelho_id]);
         await connection.commit();
@@ -1222,10 +1651,18 @@ app.get("/dispositivo/:codigo/:aparelhoId/:rfid", async (req, res) => {
             plano_id: treino.plano_id,
             plano_nome: treino.plano_nome,
             plano_exercicio_id: treino.plano_exercicio_id,
+            exercicio_id: treino.exercicio_id,
             exercicio: treino.exercicio,
             gif: treino.gif,
+            gif_disponivel: Boolean(treino.gif),
+            gif_endpoint: treino.gif ? `/midia/exercicios/${treino.exercicio_id}/gif` : null,
+            gif_cache_key: treino.gif ? gifCacheKey(treino.gif) : null,
             series: treino.series,
             repeticoes: treino.repeticoes,
+            descanso_segundos: treino.descanso_segundos,
+            proximo_exercicio: proximo ? proximo.proximo_exercicio : null,
+            proximo_grupo_nome: proximo ? proximo.proximo_grupo_nome : null,
+            proxima_ordem: proximo ? proximo.proxima_ordem : null,
             inicio: new Date().toISOString()
         });
     } catch (err) {
@@ -1243,7 +1680,27 @@ app.get("/sessoes/:token", async (req, res) => {
                    su.academia_id, ac.nome AS academia_nome, ac.codigo AS academia_codigo,
                    su.aluno_id, al.nome,
                    su.aparelho_id, ap.nome AS aparelho_nome, g.nome AS grupo_nome,
-                   su.plano_exercicio_id, su.plano_nome, su.exercicio, su.gif, su.series, su.repeticoes
+                   su.plano_exercicio_id, su.plano_nome, su.exercicio, su.gif, su.series, su.repeticoes,
+                   su.descanso_segundos,
+                   (SELECT e2.nome
+                      FROM plano_exercicios atual
+                      JOIN plano_exercicios pe2 ON pe2.plano_id = atual.plano_id AND pe2.academia_id = atual.academia_id
+                      JOIN exercicios e2 ON e2.id = pe2.exercicio_id AND e2.academia_id = pe2.academia_id
+                     WHERE atual.id = su.plano_exercicio_id
+                       AND e2.ativo = 1
+                       AND (pe2.ordem > atual.ordem OR (pe2.ordem = atual.ordem AND pe2.id > atual.id))
+                     ORDER BY pe2.ordem ASC, pe2.id ASC
+                     LIMIT 1) AS proximo_exercicio,
+                   (SELECT g2.nome
+                      FROM plano_exercicios atual
+                      JOIN plano_exercicios pe2 ON pe2.plano_id = atual.plano_id AND pe2.academia_id = atual.academia_id
+                      JOIN exercicios e2 ON e2.id = pe2.exercicio_id AND e2.academia_id = pe2.academia_id
+                      JOIN grupos_equipamento g2 ON g2.id = e2.grupo_id AND g2.academia_id = e2.academia_id
+                     WHERE atual.id = su.plano_exercicio_id
+                       AND e2.ativo = 1
+                       AND (pe2.ordem > atual.ordem OR (pe2.ordem = atual.ordem AND pe2.id > atual.id))
+                     ORDER BY pe2.ordem ASC, pe2.id ASC
+                     LIMIT 1) AS proximo_grupo_nome
             FROM sessoes_uso su
             JOIN academias ac ON ac.id = su.academia_id
             JOIN alunos al ON al.id = su.aluno_id
@@ -1597,9 +2054,12 @@ async function iniciarServidor() {
     }
 
     setInterval(encerrarSessoesExpiradas, 30 * 1000).unref();
-    server.listen(PORT, () => {
+    server.listen(PORT, HOST, () => {
         console.log(`[FITID] Servidor rodando em http://localhost:${PORT}`);
         console.log(`[FITID] Diagnóstico: http://localhost:${PORT}/diagnostico`);
+        for (const item of enderecosLanIpv4()) {
+            console.log(`[FITID] Rede local (${item.interface}): http://${item.endereco}:${PORT}`);
+        }
         if (SESSION_SECRET === "fitid-demo-local-troque-em-producao") {
             console.warn("[FITID] Aviso: usando segredo de sessão local de demonstração. Configure SESSION_SECRET em produção.");
         }

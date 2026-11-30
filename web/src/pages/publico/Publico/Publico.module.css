@@ -1,0 +1,520 @@
+/* ==========================================================================
+   FITID — Publico.module.css
+   Consulta pública de lotação | Dark UI + gradiente azul
+   ========================================================================== */
+
+.page {
+  --public-bg: #070707;
+  --public-surface: #111111;
+  --public-border: #292929;
+  --public-text: #f5f5f5;
+  --public-muted: #a0a0a0;
+  --public-blue: #0d00a4;
+
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 34px 0 48px;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      ellipse at 90% 0%,
+      rgba(13, 0, 164, 0.2),
+      transparent 38%
+    ),
+    radial-gradient(
+      ellipse at 5% 55%,
+      rgba(13, 0, 164, 0.08),
+      transparent 36%
+    ),
+    var(--public-bg);
+  color: var(--public-text);
+  animation: publicFadeIn 450ms ease both;
+}
+
+.page *,
+.page *::before,
+.page *::after {
+  box-sizing: border-box;
+}
+
+/* ---------- Cabeçalho ---------- */
+
+.header {
+  position: relative;
+  margin-bottom: 26px;
+  padding: 0 0 24px;
+  border-bottom: 1px solid var(--public-border);
+  animation: publicRiseIn 550ms ease both;
+}
+
+.header :global(.badge) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  padding: 0 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.035);
+  color: #c6c6c6;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+}
+
+.header :global(.page-title) {
+  margin: 18px 0 10px;
+  color: #fff;
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.06em;
+}
+
+.header :global(.page-subtitle) {
+  max-width: 720px;
+  margin: 8px 0 0;
+  color: var(--public-muted);
+  font-size: 0.88rem;
+  line-height: 1.7;
+}
+
+.header :global(.page-subtitle:last-child) {
+  color: #8585a1;
+  font-size: 0.78rem;
+}
+
+/* ---------- Formulário de consulta ---------- */
+
+.page :global(.container) {
+  position: relative;
+  z-index: 1;
+}
+
+.page :global(.card) {
+  margin-bottom: 24px;
+  padding: 22px;
+  border: 1px solid var(--public-border);
+  border-radius: 8px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.035),
+    rgba(255, 255, 255, 0.012)
+  );
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.16);
+  animation: publicRiseIn 600ms 70ms ease both;
+}
+
+.page :global(.form-grid) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+}
+
+.page :global(.form-row) {
+  display: grid;
+  gap: 9px;
+  min-width: 0;
+}
+
+.page :global(.form-row label) {
+  color: #e0e0e0;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.page :global(.form-row input) {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 0 14px;
+  border: 1px solid #303030;
+  border-radius: 6px;
+  outline: none;
+  background: #090909;
+  color: #fff;
+  font: inherit;
+  font-size: 0.9rem;
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.page :global(.form-row input:hover) {
+  border-color: #414141;
+}
+
+.page :global(.form-row input:focus) {
+  border-color: var(--public-blue);
+  box-shadow: 0 0 0 3px rgba(13, 0, 164, 0.2);
+}
+
+.page :global(.error-message) {
+  color: #ff8585;
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+.page :global(.actions) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.page :global(.btn) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 43px;
+  padding: 0 18px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: var(--public-blue);
+  color: #fff;
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 650;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background 180ms ease,
+    border-color 180ms ease,
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.page :global(.btn:hover:not(:disabled)) {
+  transform: translateY(-1px);
+  background: #1710bd;
+  box-shadow: 0 6px 18px rgba(13, 0, 164, 0.22);
+}
+
+.page :global(.btn:disabled) {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.page :global(.btn.secondary) {
+  border-color: #343434;
+  background: #171717;
+  color: #e4e4e4;
+  box-shadow: none;
+}
+
+.page :global(.btn.secondary:hover:not(:disabled)) {
+  border-color: #555;
+  background: #202020;
+}
+
+.page :global(.btn.small) {
+  min-height: 36px;
+  padding: 0 13px;
+  font-size: 0.78rem;
+}
+
+/* ---------- Indicadores de lotação ---------- */
+
+.page :global(.grid-4) {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 26px;
+  animation: publicRiseIn 650ms 120ms ease both;
+}
+
+.page :global(.grid-4) > * {
+  min-width: 0;
+  border-color: var(--public-border);
+  border-radius: 8px;
+  background: linear-gradient(145deg, #151515, #0e0e0e);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+  transition:
+    border-color 180ms ease,
+    transform 180ms ease;
+}
+
+.page :global(.grid-4) > *:hover {
+  transform: translateY(-2px);
+  border-color: rgba(13, 0, 164, 0.7);
+}
+
+/* ---------- Grade de aparelhos ---------- */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 0;
+  animation: publicRiseIn 700ms 180ms ease both;
+}
+
+.aparelho {
+  position: relative;
+  min-width: 0;
+  padding: 20px;
+  overflow: hidden;
+  border: 1px solid var(--public-border);
+  border-radius: 8px;
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.035),
+      transparent 65%
+    ),
+    #101010;
+  color: var(--public-text);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
+  transition:
+    transform 200ms ease,
+    border-color 200ms ease,
+    background 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.aparelho::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 100%;
+  background: linear-gradient(
+    180deg,
+    var(--public-blue),
+    rgba(13, 0, 164, 0)
+  );
+  opacity: 0;
+  content: "";
+  transition: opacity 200ms ease;
+}
+
+.aparelho:hover {
+  transform: translateY(-3px);
+  border-color: #393939;
+  background-color: #141414;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.22);
+}
+
+.aparelho:hover::before {
+  opacity: 1;
+}
+
+.aparelho strong {
+  display: block;
+  color: #f5f5f5;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.aparelho p {
+  margin: 9px 0 0;
+  color: var(--public-muted);
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+
+.aparelho p:last-child {
+  margin-top: 17px;
+}
+
+/* ---------- Estados dos equipamentos ---------- */
+
+.aparelho :global(.status-pill) {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 27px;
+  padding: 0 10px;
+  border: 1px solid #363636;
+  border-radius: 4px;
+  background: #191919;
+  color: #c7c7c7;
+  font-size: 0.72rem;
+  font-weight: 650;
+  text-transform: capitalize;
+}
+
+.aparelho :global(.status-pill)::before {
+  width: 6px;
+  height: 6px;
+  flex: 0 0 6px;
+  border-radius: 50%;
+  background: #777;
+  content: "";
+}
+
+.aparelho :global(.status-pill.livre) {
+  border-color: rgba(60, 190, 125, 0.22);
+  background: rgba(60, 190, 125, 0.07);
+  color: #78dca5;
+}
+
+.aparelho :global(.status-pill.livre)::before {
+  background: #49c982;
+}
+
+.aparelho :global(.status-pill.ocupado) {
+  border-color: rgba(13, 0, 164, 0.5);
+  background: rgba(13, 0, 164, 0.15);
+  color: #b8b3ff;
+}
+
+.aparelho :global(.status-pill.ocupado)::before {
+  background: #746aff;
+}
+
+.aparelho :global(.status-pill.manutencao),
+.aparelho :global(.status-pill.offline) {
+  border-color: rgba(230, 165, 65, 0.22);
+  background: rgba(230, 165, 65, 0.07);
+  color: #e9bd79;
+}
+
+.aparelho :global(.status-pill.manutencao)::before,
+.aparelho :global(.status-pill.offline)::before {
+  background: #e9ad48;
+}
+
+/* ---------- Erros e estados vazios ---------- */
+
+.page :global(.empty-state) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 24px;
+  padding: 18px;
+  border: 1px solid rgba(255, 110, 110, 0.2);
+  border-radius: 7px;
+  background: rgba(120, 20, 20, 0.1);
+  color: #f0b1b1;
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+/* ---------- Foco acessível ---------- */
+
+.page :global(a:focus-visible),
+.page :global(button:focus-visible),
+.page :global(input:focus-visible) {
+  outline: 2px solid #817aff;
+  outline-offset: 3px;
+}
+
+/* ---------- Animações ---------- */
+
+@keyframes publicFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes publicRiseIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- Tablets ---------- */
+
+@media (max-width: 900px) {
+  .page {
+    padding-top: 26px;
+  }
+
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .page :global(.grid-4) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Celulares ---------- */
+
+@media (max-width: 560px) {
+  .page {
+    padding: 22px 0 32px;
+  }
+
+  .header {
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+  }
+
+  .header :global(.page-title) {
+    font-size: clamp(1.9rem, 8vw, 2.5rem);
+  }
+
+  .header :global(.page-subtitle) {
+    font-size: 0.82rem;
+  }
+
+  .page :global(.card) {
+    padding: 16px;
+    margin-bottom: 19px;
+  }
+
+  .page :global(.actions) {
+    align-items: stretch;
+  }
+
+  .page :global(.actions .btn) {
+    flex: 1;
+  }
+
+  .page :global(.grid-4) {
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .cards {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .aparelho {
+    padding: 17px;
+  }
+}
+
+/* ---------- Movimento reduzido ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .page,
+  .header,
+  .page :global(.card),
+  .page :global(.grid-4),
+  .cards {
+    animation: none;
+  }
+
+  .aparelho,
+  .aparelho::before,
+  .page :global(.grid-4) > *,
+  .page :global(.btn) {
+    transition: none;
+  }
+
+  .aparelho:hover,
+  .page :global(.grid-4) > *:hover,
+  .page :global(.btn:hover) {
+    transform: none;
+  }
+}

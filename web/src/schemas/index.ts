@@ -32,7 +32,17 @@ export const aparelhoSchema = z.object({
 export const exercicioSchema = z.object({
   nome: z.string().min(2, 'Informe o nome do exercício.'),
   grupo_id: z.coerce.number().min(1, 'Selecione o grupo compatível.'),
-  gif: z.string().optional(),
+  gif: z.string().optional().refine((valor) => {
+    const origem = (valor || '').trim();
+    if (!origem) return true;
+    if (origem.startsWith('/media/') && !origem.includes('..')) return true;
+    try {
+      const url = new URL(origem);
+      return url.protocol === 'http:' || url.protocol === 'https:';
+    } catch {
+      return false;
+    }
+  }, 'Informe uma URL http/https válida ou um caminho /media/... do backend.'),
   descricao: z.string().optional()
 });
 
@@ -47,6 +57,7 @@ export const itemTreinoSchema = z.object({
   exercicio_id: z.coerce.number().min(1, 'Selecione o exercício.'),
   series: z.coerce.number().min(1, 'Informe pelo menos 1 série.'),
   repeticoes: z.coerce.number().min(1, 'Informe pelo menos 1 repetição.'),
+  descanso_segundos: z.coerce.number().min(0, 'O descanso não pode ser negativo.').max(600, 'Informe até 600 segundos de descanso.'),
   ordem: z.coerce.number().min(1, 'Informe a ordem do exercício.')
 });
 
