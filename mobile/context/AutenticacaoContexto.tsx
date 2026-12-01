@@ -9,7 +9,11 @@ interface AutenticacaoContextoDados {
 
 const AutenticacaoContexto = createContext<AutenticacaoContextoDados | null>(null);
 
-export function AutenticacaoProvider({ children }: { children: ReactNode }) {
+interface AutenticacaoProviderProps {
+  children: ReactNode;
+}
+
+export function AutenticacaoProvider({ children }: AutenticacaoProviderProps) {
   const [usuario, setUsuario] = useState<User | null>(null);
   const [carregando, setCarregando] = useState(true);
 

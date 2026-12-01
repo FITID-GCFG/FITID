@@ -34,7 +34,7 @@
 
 .nome {
   margin: 0;
-  font-size: clamp(2.2rem, 5.5vw, 4.4rem);
+  font-size: var(--font-size-clamp-2-2rem-5-5vw-4-4rem);
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.05em;
@@ -48,7 +48,7 @@
   padding: var(--space-5);
   border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-lg);
-  background: rgba(3, 2, 8, 0.55);
+  background: var(--color-rgba-3-2-8-0-55);
 }
 
 .idItem {
@@ -63,20 +63,20 @@
 
 .idLabel {
   color: var(--color-muted);
-  font-size: 0.72rem;
+  font-size: var(--font-size-0-72rem);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.1em;
 }
 
 .idValue {
-  font-size: 1.05rem;
+  font-size: var(--font-size-1-05rem);
   font-weight: 700;
   overflow-wrap: anywhere;
 }
 
 .rfid {
-  font-family: ui-monospace, "SF Mono", Consolas, monospace;
+  font-family: var(--font-family-mono-alt);
   letter-spacing: 0.04em;
 }
 
@@ -102,7 +102,7 @@
 }
 
 .statValue {
-  font-size: 2.2rem;
+  font-size: var(--font-size-2-2rem);
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.04em;
@@ -111,7 +111,7 @@
 
 .statLabel {
   color: var(--color-muted);
-  font-size: 0.74rem;
+  font-size: var(--font-size-0-74rem);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.1em;
@@ -134,7 +134,7 @@
 
 .columnTitle {
   margin: 0;
-  font-size: 1.25rem;
+  font-size: var(--font-size-1-25rem);
   letter-spacing: -0.02em;
 }
 
@@ -164,7 +164,7 @@
 
 .planIndex {
   color: var(--color-primary-light);
-  font-size: 2rem;
+  font-size: var(--font-size-2rem);
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.04em;
@@ -173,13 +173,13 @@
 
 .planHeader h3 {
   margin: 0 0 var(--space-1);
-  font-size: 1.15rem;
+  font-size: var(--font-size-1-15rem);
   letter-spacing: -0.02em;
 }
 
 .planHeader p {
   margin: 0;
-  font-size: 0.92rem;
+  font-size: var(--font-size-0-92rem);
 }
 
 .planCount {
@@ -187,7 +187,7 @@
   border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-pill);
   color: var(--color-text-soft);
-  font-size: 0.74rem;
+  font-size: var(--font-size-0-74rem);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -209,7 +209,7 @@
 }
 
 .exercise:hover {
-  background: rgba(255, 255, 255, 0.025);
+  background: var(--color-rgba-255-255-255-0-025);
 }
 
 .ordem {
@@ -220,7 +220,7 @@
   border: 1px solid var(--color-border-strong);
   border-radius: 50%;
   color: var(--color-text-soft);
-  font-size: 0.85rem;
+  font-size: var(--font-size-0-85rem);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
@@ -236,7 +236,7 @@
 }
 
 .exInfo span {
-  font-size: 0.88rem;
+  font-size: var(--font-size-0-88rem);
 }
 
 .metric {
@@ -247,7 +247,7 @@
 }
 
 .metricValue {
-  font-size: 1.3rem;
+  font-size: var(--font-size-1-3rem);
   font-weight: 800;
   letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;
@@ -255,7 +255,7 @@
 
 .metricLabel {
   color: var(--color-muted);
-  font-size: 0.72rem;
+  font-size: var(--font-size-0-72rem);
 }
 
 /* ---------- Histórico em linha do tempo ---------- */
@@ -308,7 +308,7 @@
 }
 
 .historyItem span {
-  font-size: 0.88rem;
+  font-size: var(--font-size-0-88rem);
 }
 
 .historyDate {
@@ -349,7 +349,7 @@
   }
 
   .statValue {
-    font-size: 1.6rem;
+    font-size: var(--font-size-1-6rem);
   }
 
   .planHeader {

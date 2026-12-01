@@ -20,10 +20,14 @@ import { Simulador } from '../pages/administracao/Simulador/Simulador';
 import { AparelhoTela } from '../pages/dispositivo/AparelhoTela/AparelhoTela';
 import { Estatisticas } from '../pages/administracao/Estatisticas/Estatisticas';
 
-function ProtectedRoute({ children }: { children: ReactNode }) {
+interface ProtectedRouteProps {
+  children: ReactNode;
+}
+
+function ProtectedRoute({ children }: ProtectedRouteProps) {
   const { usuario, loading } = useAuth();
 
-  if (loading) return <div className="container card" style={{ marginTop: 40 }}>Carregando autenticação...</div>;
+  if (loading) return <div className="container card carregando-autenticacao">Carregando autenticação...</div>;
   if (!usuario) return <Navigate to="/login" replace />;
   return <>{children}</>;
 }

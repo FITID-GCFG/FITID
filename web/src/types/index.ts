@@ -1,7 +1,7 @@
 export type StatusAluno = 'ativo' | 'inativo';
 export type StatusAparelho = 'livre' | 'ocupado' | 'manutencao' | 'offline';
 
-export interface UsuarioLogado {
+export type UsuarioLogado = {
   id: number;
   academia_id: number;
   nome: string;
@@ -9,31 +9,31 @@ export interface UsuarioLogado {
   tipo: string;
   academia_nome: string;
   academia_codigo: string;
-}
+};
 
-export interface Academia {
+export type Academia = {
   id: number;
   nome: string;
   codigo: string;
-}
+};
 
-export interface Aluno {
+export type Aluno = {
   id: number;
   academia_id: number;
   nome: string;
   rfid: string;
   status: StatusAluno;
   ativo: number;
-}
+};
 
-export interface GrupoEquipamento {
+export type GrupoEquipamento = {
   id: number;
   academia_id: number;
   nome: string;
   ativo: number;
-}
+};
 
-export interface Aparelho {
+export type Aparelho = {
   id: number;
   academia_id: number;
   grupo_id: number;
@@ -41,9 +41,9 @@ export interface Aparelho {
   nome: string;
   status: StatusAparelho;
   ativo: number;
-}
+};
 
-export interface Exercicio {
+export type Exercicio = {
   id: number;
   academia_id: number;
   grupo_id: number;
@@ -52,9 +52,9 @@ export interface Exercicio {
   gif: string | null;
   descricao: string | null;
   ativo: number;
-}
+};
 
-export interface PlanoTreino {
+export type PlanoTreino = {
   id: number;
   academia_id: number;
   aluno_id: number;
@@ -63,9 +63,9 @@ export interface PlanoTreino {
   nome: string;
   objetivo: string | null;
   ativo: number;
-}
+};
 
-export interface TreinoItem {
+export type TreinoItem = {
   id: number;
   academia_id: number;
   plano_id: number;
@@ -83,9 +83,9 @@ export interface TreinoItem {
   repeticoes: number;
   descanso_segundos: number;
   ordem: number;
-}
+};
 
-export interface HistoricoUso {
+export type HistoricoUso = {
   id?: number;
   academia_id?: number;
   aluno_id?: number;
@@ -100,9 +100,9 @@ export interface HistoricoUso {
   aluno_nome?: string;
   aparelho_nome: string;
   grupo_nome: string;
-}
+};
 
-export interface DashboardData {
+export type DashboardData = {
   checkinsHoje: { total: number };
   ultimoAluno: null | {
     nome: string;
@@ -124,9 +124,9 @@ export interface DashboardData {
     nome: string;
     total: number;
   }>;
-}
+};
 
-export interface AlunoLogado {
+export type AlunoLogado = {
   id: number;
   academia_id: number;
   nome: string;
@@ -134,9 +134,9 @@ export interface AlunoLogado {
   status: StatusAluno;
   academia_nome: string;
   academia_codigo: string;
-}
+};
 
-export interface SessaoUso {
+export type SessaoUso = {
   sessao_token: string;
   status?: 'em_andamento' | 'concluido' | 'cancelado' | 'abandonado';
   inicio: string;
@@ -159,11 +159,11 @@ export interface SessaoUso {
   descanso_segundos: number;
   proximo_exercicio?: string | null;
   proximo_grupo_nome?: string | null;
-}
+};
 
-export interface EstatisticasAvancadas {
+export type EstatisticasAvancadas = {
   resumo: { total_treinos: number; exercicios_diferentes: number };
   favorito: { exercicio: string; total: number };
   ultimo: { exercicio: string; data_execucao: string | null };
   ranking: Array<{ exercicio: string; total: number }>;
-}
+};

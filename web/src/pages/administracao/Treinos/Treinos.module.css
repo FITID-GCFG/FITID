@@ -7,21 +7,21 @@
   width: min(520px, 100%);
   min-width: 0;
   padding: 12px 15px;
-  color: var(--color-text, #f4f4f8);
-  background: #111119;
-  border: 1px solid #30303e;
+  color: var(--color-text, var(--color-tom-f4f4f8));
+  background: var(--color-tom-111119);
+  border: 1px solid var(--color-tom-30303e);
   border-radius: 12px;
   outline: none;
   transition: border-color 180ms ease, box-shadow 180ms ease;
 }
 
 .search::placeholder {
-  color: #777786;
+  color: var(--color-tom-777786);
 }
 
 .search:focus {
-  border-color: #5146ff;
-  box-shadow: 0 0 0 3px rgb(81 70 255 / 16%);
+  border-color: var(--color-tom-5146ff);
+  box-shadow: 0 0 0 3px var(--color-rgb-81-70-255-16);
 }
 
 /* Cartão de cada plano de treino */
@@ -32,10 +32,10 @@
   min-width: 0;
   padding: 22px;
   overflow: hidden;
-  background: linear-gradient(145deg, #171720 0%, #111117 100%);
-  border: 1px solid #2c2c39;
+  background: linear-gradient(145deg, var(--color-tom-171720) 0%, var(--color-tom-111117) 100%);
+  border: 1px solid var(--color-tom-2c2c39);
   border-radius: 16px;
-  box-shadow: 0 10px 28px rgb(0 0 0 / 14%);
+  box-shadow: 0 10px 28px var(--color-rgb-0-0-0-14);
   transition: border-color 180ms ease, transform 180ms ease,
     box-shadow 180ms ease;
 }
@@ -47,13 +47,13 @@
   width: 44px;
   height: 3px;
   content: "";
-  background: #5146ff;
+  background: var(--color-tom-5146ff);
   border-radius: 0 0 4px 4px;
 }
 
 .planCard:hover {
-  border-color: #41415a;
-  box-shadow: 0 14px 32px rgb(0 0 0 / 22%);
+  border-color: var(--color-tom-41415a);
+  box-shadow: 0 14px 32px var(--color-rgb-0-0-0-22);
   transform: translateY(-2px);
 }
 
@@ -65,7 +65,7 @@
   gap: 20px;
   min-width: 0;
   padding-bottom: 18px;
-  border-bottom: 1px solid #2b2b37;
+  border-bottom: 1px solid var(--color-tom-2b2b37);
 }
 
 .planHeader > div:first-child {
@@ -74,8 +74,8 @@
 
 .planHeader h2 {
   margin: 0 0 8px;
-  color: #f5f5fa;
-  font-size: 1.15rem;
+  color: var(--color-tom-f5f5fa);
+  font-size: var(--font-size-1-15rem);
   font-weight: 750;
   line-height: 1.4;
   overflow-wrap: anywhere;
@@ -83,8 +83,8 @@
 
 .muted {
   margin: 0;
-  color: #9292a4;
-  font-size: 0.88rem;
+  color: var(--color-tom-9292a4);
+  font-size: var(--font-size-0-88rem);
   line-height: 1.6;
   overflow-wrap: anywhere;
 }
@@ -103,16 +103,16 @@
   gap: 16px;
   min-width: 0;
   padding: 15px 16px;
-  color: #e7e7ef;
-  background: #0d0d14;
-  border: 1px solid #292936;
+  color: var(--color-tom-e7e7ef);
+  background: var(--color-tom-0d0d14);
+  border: 1px solid var(--color-tom-292936);
   border-radius: 12px;
   transition: border-color 180ms ease, background 180ms ease;
 }
 
 .exItem:hover {
-  background: #12121b;
-  border-color: #3a3a50;
+  background: var(--color-tom-12121b);
+  border-color: var(--color-tom-3a3a50);
 }
 
 .exItem > div:first-child {
@@ -122,15 +122,15 @@
 .exItem strong {
   display: inline-block;
   margin-bottom: 5px;
-  color: #f3f3f8;
-  font-size: 0.94rem;
+  color: var(--color-tom-f3f3f8);
+  font-size: var(--font-size-0-94rem);
   font-weight: 650;
   line-height: 1.5;
   overflow-wrap: anywhere;
 }
 
 .exItem .muted {
-  font-size: 0.82rem;
+  font-size: var(--font-size-0-82rem);
 }
 
 /* Mantém as ações alinhadas mesmo quando há vários botões */
@@ -148,12 +148,12 @@
 .planCard .empty-state,
 .exList .empty-state {
   padding: 20px 16px;
-  color: #9292a4;
+  color: var(--color-tom-9292a4);
   text-align: center;
-  background: #0d0d14;
-  border: 1px dashed #343443;
+  background: var(--color-tom-0d0d14);
+  border: 1px dashed var(--color-tom-343443);
   border-radius: 12px;
-  font-size: 0.9rem;
+  font-size: var(--font-size-0-9rem);
 }
 
 /* Busca e cabeçalho da página */
@@ -205,7 +205,7 @@
   .exItem .actions {
     justify-content: flex-start;
     padding-top: 12px;
-    border-top: 1px solid #292936;
+    border-top: 1px solid var(--color-tom-292936);
   }
 }
 

@@ -62,6 +62,408 @@
   --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.45);
   --shadow-button: 0 6px 18px rgba(26, 21, 110, 0.5);
 
+  /* Tons da interface (valores originais dos módulos) */
+  --color-rgb-0-0-0-14: rgb(0 0 0 / 14%);
+  --color-rgb-0-0-0-15: rgb(0 0 0 / 15%);
+  --color-rgb-0-0-0-18: rgb(0 0 0 / 18%);
+  --color-rgb-0-0-0-20: rgb(0 0 0 / 20%);
+  --color-rgb-0-0-0-22: rgb(0 0 0 / 22%);
+  --color-rgb-0-0-0-35: rgb(0 0 0 / 35%);
+  --color-rgb-12-12-19-65: rgb(12 12 19 / 65%);
+  --color-rgb-129-122-255-18: rgb(129 122 255 / 18%);
+  --color-rgb-129-122-255-20: rgb(129 122 255 / 20%);
+  --color-rgb-129-122-255-24: rgb(129 122 255 / 24%);
+  --color-rgb-129-122-255-45: rgb(129 122 255 / 45%);
+  --color-rgb-129-122-255-60: rgb(129 122 255 / 60%);
+  --color-rgb-190-40-64-10: rgb(190 40 64 / 10%);
+  --color-rgb-190-40-64-16: rgb(190 40 64 / 16%);
+  --color-rgb-190-40-64-9: rgb(190 40 64 / 9%);
+  --color-rgb-255-100-120-27: rgb(255 100 120 / 27%);
+  --color-rgb-255-100-120-28: rgb(255 100 120 / 28%);
+  --color-rgb-255-100-120-40: rgb(255 100 120 / 40%);
+  --color-rgb-255-100-120-48: rgb(255 100 120 / 48%);
+  --color-rgb-48-37-190-20: rgb(48 37 190 / 20%);
+  --color-rgb-48-37-190-30: rgb(48 37 190 / 30%);
+  --color-rgb-81-70-255-11: rgb(81 70 255 / 11%);
+  --color-rgb-81-70-255-12: rgb(81 70 255 / 12%);
+  --color-rgb-81-70-255-13: rgb(81 70 255 / 13%);
+  --color-rgb-81-70-255-14: rgb(81 70 255 / 14%);
+  --color-rgb-81-70-255-15: rgb(81 70 255 / 15%);
+  --color-rgb-81-70-255-16: rgb(81 70 255 / 16%);
+  --color-rgb-81-70-255-3: rgb(81 70 255 / 3%);
+  --color-rgb-81-70-255-5: rgb(81 70 255 / 5%);
+  --color-rgb-81-70-255-7: rgb(81 70 255 / 7%);
+  --color-rgb-81-70-255-9: rgb(81 70 255 / 9%);
+  --color-rgba-0-0-0-0-12: rgba(0, 0, 0, 0.12);
+  --color-rgba-0-0-0-0-14: rgba(0, 0, 0, 0.14);
+  --color-rgba-0-0-0-0-16: rgba(0, 0, 0, 0.16);
+  --color-rgba-0-0-0-0-18: rgba(0, 0, 0, 0.18);
+  --color-rgba-0-0-0-0-2: rgba(0, 0, 0, 0.2);
+  --color-rgba-0-0-0-0-22: rgba(0, 0, 0, 0.22);
+  --color-rgba-0-0-0-0-4: rgba(0, 0, 0, 0.4);
+  --color-rgba-0-0-0-0-48: rgba(0, 0, 0, 0.48);
+  --color-rgba-0-0-0-0-74: rgba(0, 0, 0, 0.74);
+  --color-rgba-10-10-10-0-95: rgba(10, 10, 10, 0.95);
+  --color-rgba-10-10-10-0-98: rgba(10, 10, 10, 0.98);
+  --color-rgba-112-104-255-0-2: rgba(112, 104, 255, 0.2);
+  --color-rgba-12-12-12-0-96: rgba(12, 12, 12, 0.96);
+  --color-rgba-12-12-16-0-97: rgba(12, 12, 16, 0.97);
+  --color-rgba-120-20-20-0-1: rgba(120, 20, 20, 0.1);
+  --color-rgba-125-117-255-0-25: rgba(125, 117, 255, 0.25);
+  --color-rgba-129-122-255-0-18: rgba(129, 122, 255, 0.18);
+  --color-rgba-129-122-255-0-25: rgba(129, 122, 255, 0.25);
+  --color-rgba-129-122-255-0-28: rgba(129, 122, 255, 0.28);
+  --color-rgba-129-122-255-0-32: rgba(129, 122, 255, 0.32);
+  --color-rgba-129-122-255-0-35: rgba(129, 122, 255, 0.35);
+  --color-rgba-129-122-255-0-48: rgba(129, 122, 255, 0.48);
+  --color-rgba-129-122-255-0-5: rgba(129, 122, 255, 0.5);
+  --color-rgba-129-122-255-0-55: rgba(129, 122, 255, 0.55);
+  --color-rgba-129-122-255-0-75: rgba(129, 122, 255, 0.75);
+  --color-rgba-13-0-164-0: rgba(13, 0, 164, 0);
+  --color-rgba-13-0-164-0-025: rgba(13, 0, 164, 0.025);
+  --color-rgba-13-0-164-0-035: rgba(13, 0, 164, 0.035);
+  --color-rgba-13-0-164-0-045: rgba(13, 0, 164, 0.045);
+  --color-rgba-13-0-164-0-07: rgba(13, 0, 164, 0.07);
+  --color-rgba-13-0-164-0-08: rgba(13, 0, 164, 0.08);
+  --color-rgba-13-0-164-0-1: rgba(13, 0, 164, 0.1);
+  --color-rgba-13-0-164-0-12: rgba(13, 0, 164, 0.12);
+  --color-rgba-13-0-164-0-13: rgba(13, 0, 164, 0.13);
+  --color-rgba-13-0-164-0-15: rgba(13, 0, 164, 0.15);
+  --color-rgba-13-0-164-0-16: rgba(13, 0, 164, 0.16);
+  --color-rgba-13-0-164-0-17: rgba(13, 0, 164, 0.17);
+  --color-rgba-13-0-164-0-2: rgba(13, 0, 164, 0.2);
+  --color-rgba-13-0-164-0-22: rgba(13, 0, 164, 0.22);
+  --color-rgba-13-0-164-0-23: rgba(13, 0, 164, 0.23);
+  --color-rgba-13-0-164-0-24: rgba(13, 0, 164, 0.24);
+  --color-rgba-13-0-164-0-25: rgba(13, 0, 164, 0.25);
+  --color-rgba-13-0-164-0-42: rgba(13, 0, 164, 0.42);
+  --color-rgba-13-0-164-0-45: rgba(13, 0, 164, 0.45);
+  --color-rgba-13-0-164-0-5: rgba(13, 0, 164, 0.5);
+  --color-rgba-13-0-164-0-55: rgba(13, 0, 164, 0.55);
+  --color-rgba-13-0-164-0-7: rgba(13, 0, 164, 0.7);
+  --color-rgba-13-0-164-0-75: rgba(13, 0, 164, 0.75);
+  --color-rgba-13-13-16-0-9: rgba(13, 13, 16, 0.9);
+  --color-rgba-130-140-255-0-25: rgba(130, 140, 255, 0.25);
+  --color-rgba-15-15-18-0-97: rgba(15, 15, 18, 0.97);
+  --color-rgba-17-17-17-0-72: rgba(17, 17, 17, 0.72);
+  --color-rgba-17-17-17-0-97: rgba(17, 17, 17, 0.97);
+  --color-rgba-20-20-22-0-9: rgba(20, 20, 22, 0.9);
+  --color-rgba-230-165-65-0-07: rgba(230, 165, 65, 0.07);
+  --color-rgba-230-165-65-0-22: rgba(230, 165, 65, 0.22);
+  --color-rgba-239-91-91-0-12: rgba(239, 91, 91, 0.12);
+  --color-rgba-239-91-91-0-14: rgba(239, 91, 91, 0.14);
+  --color-rgba-239-91-91-0-2: rgba(239, 91, 91, 0.2);
+  --color-rgba-239-91-91-0-4: rgba(239, 91, 91, 0.4);
+  --color-rgba-24-22-43-0-42: rgba(24, 22, 43, 0.42);
+  --color-rgba-24-22-43-0-85: rgba(24, 22, 43, 0.85);
+  --color-rgba-240-176-66-0-14: rgba(240, 176, 66, 0.14);
+  --color-rgba-255-100-115-0-35: rgba(255, 100, 115, 0.35);
+  --color-rgba-255-110-110-0-2: rgba(255, 110, 110, 0.2);
+  --color-rgba-255-255-255-0-012: rgba(255, 255, 255, 0.012);
+  --color-rgba-255-255-255-0-015: rgba(255, 255, 255, 0.015);
+  --color-rgba-255-255-255-0-018: rgba(255, 255, 255, 0.018);
+  --color-rgba-255-255-255-0-025: rgba(255, 255, 255, 0.025);
+  --color-rgba-255-255-255-0-035: rgba(255, 255, 255, 0.035);
+  --color-rgba-255-255-255-0-045: rgba(255, 255, 255, 0.045);
+  --color-rgba-255-255-255-0-05: rgba(255, 255, 255, 0.05);
+  --color-rgba-255-255-255-0-055: rgba(255, 255, 255, 0.055);
+  --color-rgba-255-255-255-0-07: rgba(255, 255, 255, 0.07);
+  --color-rgba-255-255-255-0-09: rgba(255, 255, 255, 0.09);
+  --color-rgba-255-255-255-0-11: rgba(255, 255, 255, 0.11);
+  --color-rgba-255-255-255-0-12: rgba(255, 255, 255, 0.12);
+  --color-rgba-255-255-255-0-13: rgba(255, 255, 255, 0.13);
+  --color-rgba-255-255-255-0-15: rgba(255, 255, 255, 0.15);
+  --color-rgba-255-255-255-08: rgba(255,255,255,.08);
+  --color-rgba-255-80-95-0-07: rgba(255, 80, 95, 0.07);
+  --color-rgba-26-21-110-0-55: rgba(26, 21, 110, 0.55);
+  --color-rgba-3-2-8-0-55: rgba(3, 2, 8, 0.55);
+  --color-rgba-35-35-42-0-96: rgba(35, 35, 42, 0.96);
+  --color-rgba-5-5-5-0-24: rgba(5, 5, 5, 0.24);
+  --color-rgba-50-65-220-0-2: rgba(50, 65, 220, 0.2);
+  --color-rgba-60-190-125-0-07: rgba(60, 190, 125, 0.07);
+  --color-rgba-60-190-125-0-22: rgba(60, 190, 125, 0.22);
+  --color-rgba-60-207-145-0-14: rgba(60, 207, 145, 0.14);
+  --color-rgba-81-70-255-0-2: rgba(81, 70, 255, 0.2);
+  --color-rgba-81-70-255-0-42: rgba(81, 70, 255, 0.42);
+  --color-tom-000: #000;
+  --color-tom-050505: #050505;
+  --color-tom-060606: #060606;
+  --color-tom-070707: #070707;
+  --color-tom-080808: #080808;
+  --color-tom-08080d: #08080d;
+  --color-tom-090909: #090909;
+  --color-tom-090910: #090910;
+  --color-tom-0a0a0a: #0a0a0a;
+  --color-tom-0b0b0b: #0b0b0b;
+  --color-tom-0b0b11: #0b0b11;
+  --color-tom-0c0c13: #0c0c13;
+  --color-tom-0c0c24: #0c0c24;
+  --color-tom-0d00a4: #0d00a4;
+  --color-tom-0d0d0d: #0d0d0d;
+  --color-tom-0d0d13: #0d0d13;
+  --color-tom-0d0d14: #0d0d14;
+  --color-tom-0e0e0e: #0e0e0e;
+  --color-tom-0e0e15: #0e0e15;
+  --color-tom-101010: #101010;
+  --color-tom-101016: #101016;
+  --color-tom-101017: #101017;
+  --color-tom-101018: #101018;
+  --color-tom-111: #111;
+  --color-tom-111111: #111111;
+  --color-tom-111117: #111117;
+  --color-tom-111119: #111119;
+  --color-tom-11111d: #11111d;
+  --color-tom-121218: #121218;
+  --color-tom-12121a: #12121a;
+  --color-tom-12121b: #12121b;
+  --color-tom-141414: #141414;
+  --color-tom-14141d: #14141d;
+  --color-tom-141420: #141420;
+  --color-tom-151515: #151515;
+  --color-tom-15151e: #15151e;
+  --color-tom-151545: #151545;
+  --color-tom-16c784: #16c784;
+  --color-tom-1710bd: #1710bd;
+  --color-tom-171717: #171717;
+  --color-tom-171720: #171720;
+  --color-tom-191919: #191919;
+  --color-tom-191925: #191925;
+  --color-tom-1a1a24: #1a1a24;
+  --color-tom-1b1b29: #1b1b29;
+  --color-tom-201e40: #201e40;
+  --color-tom-202020: #202020;
+  --color-tom-2114c7: #2114c7;
+  --color-tom-242424: #242424;
+  --color-tom-252525: #252525;
+  --color-tom-252530: #252530;
+  --color-tom-262631: #262631;
+  --color-tom-27234f: #27234f;
+  --color-tom-292653: #292653;
+  --color-tom-292929: #292929;
+  --color-tom-292934: #292934;
+  --color-tom-292936: #292936;
+  --color-tom-2b2b37: #2b2b37;
+  --color-tom-2b2b39: #2b2b39;
+  --color-tom-2c2c39: #2c2c39;
+  --color-tom-2d2d3b: #2d2d3b;
+  --color-tom-2f7cff: #2f7cff;
+  --color-tom-303030: #303030;
+  --color-tom-30303c: #30303c;
+  --color-tom-30303d: #30303d;
+  --color-tom-30303e: #30303e;
+  --color-tom-303044: #303044;
+  --color-tom-3428d9: #3428d9;
+  --color-tom-343434: #343434;
+  --color-tom-343443: #343443;
+  --color-tom-363636: #363636;
+  --color-tom-38374f: #38374f;
+  --color-tom-393846: #393846;
+  --color-tom-393939: #393939;
+  --color-tom-3a3a50: #3a3a50;
+  --color-tom-414141: #414141;
+  --color-tom-414154: #414154;
+  --color-tom-41415a: #41415a;
+  --color-tom-484848: #484848;
+  --color-tom-494382: #494382;
+  --color-tom-494949: #494949;
+  --color-tom-49c982: #49c982;
+  --color-tom-4a42e0: #4a42e0;
+  --color-tom-4a4677: #4a4677;
+  --color-tom-5146ff: #5146ff;
+  --color-tom-514b91: #514b91;
+  --color-tom-555: #555;
+  --color-tom-5750a5: #5750a5;
+  --color-tom-5f59b7: #5f59b7;
+  --color-tom-646464: #646464;
+  --color-tom-656565: #656565;
+  --color-tom-666: #666;
+  --color-tom-686868: #686868;
+  --color-tom-7168ff: #7168ff;
+  --color-tom-746aff: #746aff;
+  --color-tom-777: #777;
+  --color-tom-777786: #777786;
+  --color-tom-77778b: #77778b;
+  --color-tom-78dca5: #78dca5;
+  --color-tom-817aff: #817aff;
+  --color-tom-818196: #818196;
+  --color-tom-858585: #858585;
+  --color-tom-858599: #858599;
+  --color-tom-85859a: #85859a;
+  --color-tom-8585a1: #8585a1;
+  --color-tom-888: #888;
+  --color-tom-8985ff: #8985ff;
+  --color-tom-89899e: #89899e;
+  --color-tom-8e8ea2: #8e8ea2;
+  --color-tom-8ee8c0: #8ee8c0;
+  --color-tom-929292: #929292;
+  --color-tom-9292a4: #9292a4;
+  --color-tom-969696: #969696;
+  --color-tom-9696aa: #9696aa;
+  --color-tom-999: #999;
+  --color-tom-9999ab: #9999ab;
+  --color-tom-a0a0a0: #a0a0a0;
+  --color-tom-a4a4a4: #a4a4a4;
+  --color-tom-a8a4d9: #a8a4d9;
+  --color-tom-aaa: #aaa;
+  --color-tom-aaa4ff: #aaa4ff;
+  --color-tom-aaa5e9: #aaa5e9;
+  --color-tom-aaa5ff: #aaa5ff;
+  --color-tom-aaaaba: #aaaaba;
+  --color-tom-aaaac4: #aaaac4;
+  --color-tom-b4b4c7: #b4b4c7;
+  --color-tom-b5b5c6: #b5b5c6;
+  --color-tom-b6b1ff: #b6b1ff;
+  --color-tom-b7b1ff: #b7b1ff;
+  --color-tom-b7b2ff: #b7b2ff;
+  --color-tom-b8b3ff: #b8b3ff;
+  --color-tom-b8b5ff: #b8b5ff;
+  --color-tom-b9b9ca: #b9b9ca;
+  --color-tom-bdbdce: #bdbdce;
+  --color-tom-c1bdff: #c1bdff;
+  --color-tom-c2c2c2: #c2c2c2;
+  --color-tom-c2c2d1: #c2c2d1;
+  --color-tom-c3bfff: #c3bfff;
+  --color-tom-c4c0ff: #c4c0ff;
+  --color-tom-c5c5d4: #c5c5d4;
+  --color-tom-c6c2ff: #c6c2ff;
+  --color-tom-c6c6c6: #c6c6c6;
+  --color-tom-c7c3ff: #c7c3ff;
+  --color-tom-c7c7c7: #c7c7c7;
+  --color-tom-c8c8dc: #c8c8dc;
+  --color-tom-c9ccff: #c9ccff;
+  --color-tom-d0cdff: #d0cdff;
+  --color-tom-d0d0d0: #d0d0d0;
+  --color-tom-d1d1d1: #d1d1d1;
+  --color-tom-d2ceff: #d2ceff;
+  --color-tom-dedcff: #dedcff;
+  --color-tom-e0e0e0: #e0e0e0;
+  --color-tom-e1e0f0: #e1e0f0;
+  --color-tom-e1e1ee: #e1e1ee;
+  --color-tom-e4e4e4: #e4e4e4;
+  --color-tom-e5e2ff: #e5e2ff;
+  --color-tom-e5e5ef: #e5e5ef;
+  --color-tom-e6e6ef: #e6e6ef;
+  --color-tom-e6e6f0: #e6e6f0;
+  --color-tom-e7e7ef: #e7e7ef;
+  --color-tom-e9ad48: #e9ad48;
+  --color-tom-e9bd79: #e9bd79;
+  --color-tom-e9e9f3: #e9e9f3;
+  --color-tom-ededed: #ededed;
+  --color-tom-ededf5: #ededf5;
+  --color-tom-eee: #eee;
+  --color-tom-eeeef7: #eeeeF7;
+  --color-tom-efeff7: #efeff7;
+  --color-tom-f0b1b1: #f0b1b1;
+  --color-tom-f0efff: #f0efff;
+  --color-tom-f0f0f0: #f0f0f0;
+  --color-tom-f0f0f7: #f0f0f7;
+  --color-tom-f2f2f8: #f2f2f8;
+  --color-tom-f3f3f3: #f3f3f3;
+  --color-tom-f3f3f8: #f3f3f8;
+  --color-tom-f4f4f8: #f4f4f8;
+  --color-tom-f4f4fa: #f4f4fa;
+  --color-tom-f4f4ff: #f4f4ff;
+  --color-tom-f5f5f5: #f5f5f5;
+  --color-tom-f5f5f7: #f5f5f7;
+  --color-tom-f5f5fa: #f5f5fa;
+  --color-tom-f5f5fb: #f5f5fb;
+  --color-tom-f6d28a: #f6d28a;
+  --color-tom-f6f6f6: #f6f6f6;
+  --color-tom-f7f7fb: #f7f7fb;
+  --color-tom-ff777f: #ff777f;
+  --color-tom-ff8585: #ff8585;
+  --color-tom-ff929b: #ff929b;
+  --color-tom-ffb4b4: #ffb4b4;
+  --color-tom-ffb8c0: #ffb8c0;
+  --color-tom-ffc2c8: #ffc2c8;
+  --color-tom-fff: #fff;
+
+  /* Tamanhos de texto */
+  --font-size-0-55rem: 0.55rem;
+  --font-size-0-58rem: 0.58rem;
+  --font-size-0-59rem: 0.59rem;
+  --font-size-0-61rem: 0.61rem;
+  --font-size-0-62rem: 0.62rem;
+  --font-size-0-64rem: 0.64rem;
+  --font-size-0-66rem: 0.66rem;
+  --font-size-0-67rem: 0.67rem;
+  --font-size-0-68rem: 0.68rem;
+  --font-size-0-69rem: 0.69rem;
+  --font-size-0-6rem: 0.6rem;
+  --font-size-0-72rem: 0.72rem;
+  --font-size-0-73rem: 0.73rem;
+  --font-size-0-74rem: 0.74rem;
+  --font-size-0-75rem: 0.75rem;
+  --font-size-0-76rem: 0.76rem;
+  --font-size-0-77rem: 0.77rem;
+  --font-size-0-78rem: 0.78rem;
+  --font-size-0-79rem: 0.79rem;
+  --font-size-0-7rem: 0.7rem;
+  --font-size-0-81rem: 0.81rem;
+  --font-size-0-82rem: 0.82rem;
+  --font-size-0-83rem: 0.83rem;
+  --font-size-0-84rem: 0.84rem;
+  --font-size-0-85rem: 0.85rem;
+  --font-size-0-86rem: 0.86rem;
+  --font-size-0-87rem: 0.87rem;
+  --font-size-0-88rem: 0.88rem;
+  --font-size-0-8rem: 0.8rem;
+  --font-size-0-91rem: 0.91rem;
+  --font-size-0-92rem: 0.92rem;
+  --font-size-0-94rem: 0.94rem;
+  --font-size-0-95rem: 0.95rem;
+  --font-size-0-96rem: 0.96rem;
+  --font-size-0-98rem: 0.98rem;
+  --font-size-0-9rem: 0.9rem;
+  --font-size-1-05rem: 1.05rem;
+  --font-size-1-08rem: 1.08rem;
+  --font-size-1-15rem: 1.15rem;
+  --font-size-1-1rem: 1.1rem;
+  --font-size-1-25rem: 1.25rem;
+  --font-size-1-2rem: 1.2rem;
+  --font-size-1-35rem: 1.35rem;
+  --font-size-1-3rem: 1.3rem;
+  --font-size-1-4rem: 1.4rem;
+  --font-size-1-55rem: 1.55rem;
+  --font-size-1-5rem: 1.5rem;
+  --font-size-1-65rem: 1.65rem;
+  --font-size-1-6rem: 1.6rem;
+  --font-size-1-75rem: 1.75rem;
+  --font-size-1-7rem: 1.7rem;
+  --font-size-1-9rem: 1.9rem;
+  --font-size-1rem: 1rem;
+  --font-size-2-2rem: 2.2rem;
+  --font-size-2-7rem: 2.7rem;
+  --font-size-2rem: 2rem;
+  --font-size-clamp-1-35rem-2-5vw-1-8rem: clamp(1.35rem, 2.5vw, 1.8rem);
+  --font-size-clamp-1-65rem-2-5vw-2rem: clamp(1.65rem, 2.5vw, 2rem);
+  --font-size-clamp-1-65rem-3vw-2rem: clamp(1.65rem, 3vw, 2rem);
+  --font-size-clamp-1-65rem-7vw-2-1rem: clamp(1.65rem, 7vw, 2.1rem);
+  --font-size-clamp-1-8rem-2-6vw-2-4rem: clamp(1.8rem, 2.6vw, 2.4rem);
+  --font-size-clamp-1-8rem-3-5vw-2-7rem: clamp(1.8rem, 3.5vw, 2.7rem);
+  --font-size-clamp-1-8rem-3-5vw-2-8rem: clamp(1.8rem, 3.5vw, 2.8rem);
+  --font-size-clamp-1-9rem-8vw-2-5rem: clamp(1.9rem, 8vw, 2.5rem);
+  --font-size-clamp-1-9rem-9vw-2-6rem: clamp(1.9rem, 9vw, 2.6rem);
+  --font-size-clamp-2-25rem-5vw-3-3rem: clamp(2.25rem, 5vw, 3.3rem);
+  --font-size-clamp-2-25rem-9vw-3-4rem: clamp(2.25rem, 9vw, 3.4rem);
+  --font-size-clamp-2-2rem-5-5vw-4-4rem: clamp(2.2rem, 5.5vw, 4.4rem);
+  --font-size-clamp-2-5rem-10-5vw-3-3rem: clamp(2.5rem, 10.5vw, 3.3rem);
+  --font-size-clamp-2-5rem-4-2vw-4-25rem: clamp(2.5rem, 4.2vw, 4.25rem);
+  --font-size-clamp-2-6rem-12vw-3-5rem: clamp(2.6rem, 12vw, 3.5rem);
+  --font-size-clamp-2-8rem-8vw-4rem: clamp(2.8rem, 8vw, 4rem);
+  --font-size-clamp-2rem-4vw-3-4rem: clamp(2rem, 4vw, 3.4rem);
+  --font-size-clamp-2rem-4vw-3-5rem: clamp(2rem, 4vw, 3.5rem);
+  --font-size-clamp-2rem-4vw-3-8rem: clamp(2rem, 4vw, 3.8rem);
+  --font-size-clamp-3-2rem-6vw-5rem: clamp(3.2rem, 6vw, 5rem);
+  --font-size-clamp-3-5rem-6-5vw-6-5rem: clamp(3.5rem, 6.5vw, 6.5rem);
+  --font-size-clamp-3rem-5-3vw-5-2rem: clamp(3rem, 5.3vw, 5.2rem);
+  --font-size-clamp-3rem-6vw-5rem: clamp(3rem, 6vw, 5rem);
+  --font-size-clamp-3rem-9vw-4-6rem: clamp(3rem, 9vw, 4.6rem);
+
+  /* Fontes complementares */
+  --font-family-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-family-mono-alt: ui-monospace, "SF Mono", Consolas, monospace;
+
   color-scheme: dark;
 }
 
@@ -76,7 +478,7 @@ body {
   font-size: var(--font-size-base);
   line-height: 1.5;
   background:
-    radial-gradient(ellipse 70% 40% at 50% -10%, rgba(26, 21, 110, 0.55), transparent 70%),
+    radial-gradient(ellipse 70% 40% at 50% -10%, var(--color-rgba-26-21-110-0-55), transparent 70%),
     var(--color-bg);
   background-attachment: fixed;
   color: var(--color-text);
@@ -117,7 +519,7 @@ img {
 
 .page-title {
   margin: 0 0 var(--space-2);
-  font-size: clamp(2rem, 4vw, 3.8rem);
+  font-size: var(--font-size-clamp-2rem-4vw-3-8rem);
   font-weight: 800;
   line-height: 1.05;
   letter-spacing: -0.045em;
@@ -139,7 +541,7 @@ img {
   border-radius: var(--radius-pill);
   background: transparent;
   color: var(--color-text-soft);
-  font-size: 0.74rem;
+  font-size: var(--font-size-0-74rem);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.1em;
@@ -185,7 +587,7 @@ img {
 }
 
 .form-row label {
-  font-size: 0.85rem;
+  font-size: var(--font-size-0-85rem);
   color: var(--color-text-soft);
   font-weight: 600;
   letter-spacing: 0.01em;
@@ -233,8 +635,8 @@ img {
 }
 
 .error-message {
-  color: #ffb4b4;
-  font-size: 0.86rem;
+  color: var(--color-tom-ffb4b4);
+  font-size: var(--font-size-0-86rem);
 }
 
 /* ---------- Botões ---------- */
@@ -251,7 +653,7 @@ img {
   border-radius: var(--radius-md);
   padding: 12px 18px;
   background: var(--color-primary);
-  color: #ffffff;
+  color: var(--color-text);
   font-weight: 700;
   letter-spacing: 0.01em;
   box-shadow: var(--shadow-button);
@@ -259,7 +661,7 @@ img {
 }
 
 .btn:hover {
-  background: #4a42e0;
+  background: var(--color-tom-4a42e0);
 }
 
 .btn:active {
@@ -277,19 +679,19 @@ img {
 }
 
 .btn.danger {
-  background: rgba(239, 91, 91, 0.12);
-  border-color: rgba(239, 91, 91, 0.4);
-  color: #ffb4b4;
+  background: var(--color-rgba-239-91-91-0-12);
+  border-color: var(--color-rgba-239-91-91-0-4);
+  color: var(--color-tom-ffb4b4);
   box-shadow: none;
 }
 
 .btn.danger:hover {
-  background: rgba(239, 91, 91, 0.2);
+  background: var(--color-rgba-239-91-91-0-2);
 }
 
 .btn.small {
   padding: 8px 12px;
-  font-size: 0.86rem;
+  font-size: var(--font-size-0-86rem);
   border-radius: var(--radius-sm);
 }
 
@@ -329,12 +731,12 @@ tbody tr:last-child td {
 }
 
 tbody tr:hover td {
-  background: rgba(255, 255, 255, 0.025);
+  background: var(--color-rgba-255-255-255-0-025);
 }
 
 th {
   color: var(--color-muted);
-  font-size: 0.74rem;
+  font-size: var(--font-size-0-74rem);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.1em;
@@ -352,7 +754,7 @@ td {
   align-items: center;
   padding: 5px 10px;
   border-radius: var(--radius-pill);
-  font-size: 0.72rem;
+  font-size: var(--font-size-0-72rem);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -363,23 +765,23 @@ td {
 .status-pill.ativo,
 .status-pill.livre,
 .status-pill.concluido {
-  background: rgba(60, 207, 145, 0.14);
-  color: #8ee8c0;
+  background: var(--color-rgba-60-207-145-0-14);
+  color: var(--color-tom-8ee8c0);
 }
 
 .status-pill.inativo,
 .status-pill.offline,
 .status-pill.cancelado {
-  background: rgba(239, 91, 91, 0.14);
-  color: #ffb4b4;
+  background: var(--color-rgba-239-91-91-0-14);
+  color: var(--color-tom-ffb4b4);
 }
 
 .status-pill.ocupado,
 .status-pill.manutencao,
 .status-pill.em_andamento,
 .status-pill.abandonado {
-  background: rgba(240, 176, 66, 0.14);
-  color: #f6d28a;
+  background: var(--color-rgba-240-176-66-0-14);
+  color: var(--color-tom-f6d28a);
 }
 
 /* ---------- Estados vazios e cabeçalhos de seção ---------- */
@@ -402,7 +804,7 @@ td {
 
 .section-header h2 {
   margin: 0 0 6px;
-  font-size: 1.35rem;
+  font-size: var(--font-size-1-35rem);
   letter-spacing: -0.02em;
 }
 
@@ -436,7 +838,7 @@ td {
   }
 
   .page-title {
-    font-size: 2rem;
+    font-size: var(--font-size-2rem);
   }
 }
 
@@ -444,4 +846,8 @@ td {
   * {
     transition: none !important;
   }
+}
+
+.carregando-autenticacao {
+  margin-top: 40px;
 }

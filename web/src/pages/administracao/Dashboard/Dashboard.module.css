@@ -57,12 +57,12 @@
 }
 
 .ocupacaoHead strong {
-  font-size: 0.95rem;
+  font-size: var(--font-size-0-95rem);
 }
 
 .ocupacaoHead span {
   color: var(--color-muted);
-  font-size: 0.88rem;
+  font-size: var(--font-size-0-88rem);
   font-variant-numeric: tabular-nums;
 }
 
@@ -88,7 +88,7 @@
   flex-wrap: wrap;
   gap: var(--space-2) var(--space-5);
   color: var(--color-muted);
-  font-size: 0.82rem;
+  font-size: var(--font-size-0-82rem);
 }
 
 .legenda span {
@@ -137,14 +137,14 @@
 
 .painelHead h2 {
   margin: 0 0 var(--space-1);
-  font-size: 1.2rem;
+  font-size: var(--font-size-1-2rem);
   letter-spacing: -0.02em;
 }
 
 .painelHead p {
   margin: 0;
   color: var(--color-muted);
-  font-size: 0.92rem;
+  font-size: var(--font-size-0-92rem);
 }
 
 .vazio {
@@ -167,7 +167,7 @@
 }
 
 .feedItem:hover {
-  background: rgba(255, 255, 255, 0.025);
+  background: var(--color-rgba-255-255-255-0-025);
 }
 
 .feedMain {
@@ -182,12 +182,12 @@
 
 .feedMain span {
   color: var(--color-muted);
-  font-size: 0.88rem;
+  font-size: var(--font-size-0-88rem);
 }
 
 .feedData {
   color: var(--color-text-soft);
-  font-size: 0.85rem;
+  font-size: var(--font-size-0-85rem);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -206,14 +206,14 @@
 
 .destaqueLabel {
   color: var(--color-muted);
-  font-size: 0.72rem;
+  font-size: var(--font-size-0-72rem);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.1em;
 }
 
 .destaqueValor {
-  font-size: 1.4rem;
+  font-size: var(--font-size-1-4rem);
   font-weight: 800;
   line-height: 1.2;
   letter-spacing: -0.03em;
@@ -226,7 +226,7 @@
   border-bottom: 1px solid var(--color-border);
   background: var(--color-bg-soft);
   color: var(--color-muted);
-  font-size: 0.72rem;
+  font-size: var(--font-size-0-72rem);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.1em;
@@ -247,7 +247,7 @@
 
 .usoItem span {
   color: var(--color-muted);
-  font-size: 0.88rem;
+  font-size: var(--font-size-0-88rem);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }

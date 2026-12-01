@@ -11,7 +11,7 @@
   box-sizing: border-box;
   padding: 20px;
   overflow-y: auto;
-  background: rgba(0, 0, 0, 0.74);
+  background: var(--color-rgba-0-0-0-0-74);
   backdrop-filter: blur(7px);
   animation: backdropIn 0.18s ease-out;
 }
@@ -22,10 +22,10 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  border: 1px solid #30303e;
+  border: 1px solid var(--color-tom-30303e);
   border-radius: 16px;
-  background: #101016;
-  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.48);
+  background: var(--color-tom-101016);
+  box-shadow: 0 24px 80px var(--color-rgba-0-0-0-0-48);
   animation: modalIn 0.22s ease-out;
 }
 
@@ -37,8 +37,8 @@
   justify-content: space-between;
   gap: 16px;
   padding: 20px 22px;
-  border-bottom: 1px solid #292934;
-  background: #12121a;
+  border-bottom: 1px solid var(--color-tom-292934);
+  background: var(--color-tom-12121a);
 }
 
 .titleGroup {
@@ -53,13 +53,13 @@
   width: 4px;
   height: 28px;
   border-radius: 4px;
-  background: #5146ff;
+  background: var(--color-tom-5146ff);
 }
 
 .header h2 {
   margin: 0;
-  color: #f5f5fb;
-  font-size: 1.1rem;
+  color: var(--color-tom-f5f5fb);
+  font-size: var(--font-size-1-1rem);
   font-weight: 750;
   line-height: 1.4;
   overflow-wrap: anywhere;
@@ -72,11 +72,11 @@
   width: 36px;
   height: 36px;
   padding: 0;
-  border: 1px solid #30303c;
+  border: 1px solid var(--color-tom-30303c);
   border-radius: 10px;
-  background: #1a1a24;
-  color: #bdbdce;
-  font-size: 1.5rem;
+  background: var(--color-tom-1a1a24);
+  color: var(--color-tom-bdbdce);
+  font-size: var(--font-size-1-5rem);
   line-height: 1;
   cursor: pointer;
   transition:
@@ -86,14 +86,14 @@
 }
 
 .close:hover {
-  border-color: #5146ff;
-  background: rgba(13, 0, 164, 0.2);
-  color: #fff;
+  border-color: var(--color-tom-5146ff);
+  background: var(--color-rgba-13-0-164-0-2);
+  color: var(--color-tom-fff);
 }
 
 .close:focus-visible,
 .confirm:focus-visible {
-  outline: 2px solid #817aff;
+  outline: 2px solid var(--color-tom-817aff);
   outline-offset: 3px;
 }
 
@@ -106,8 +106,8 @@
 
 .message {
   margin: 0;
-  color: #c2c2d1;
-  font-size: 0.94rem;
+  color: var(--color-tom-c2c2d1);
+  font-size: var(--font-size-0-94rem);
   line-height: 1.75;
   overflow-wrap: anywhere;
 }
@@ -116,23 +116,23 @@
 
 .detailsWrapper {
   margin-top: 20px;
-  border: 1px solid #2c2c39;
+  border: 1px solid var(--color-tom-2c2c39);
   border-radius: 10px;
-  background: #0b0b11;
+  background: var(--color-tom-0b0b11);
   overflow: hidden;
 }
 
 .detailsWrapper summary {
   padding: 12px 14px;
-  color: #b8b5ff;
-  font-size: 0.83rem;
+  color: var(--color-tom-b8b5ff);
+  font-size: var(--font-size-0-83rem);
   font-weight: 650;
   cursor: pointer;
   transition: color 0.18s ease;
 }
 
 .detailsWrapper summary:hover {
-  color: #fff;
+  color: var(--color-tom-fff);
 }
 
 .details {
@@ -140,10 +140,10 @@
   margin: 0;
   padding: 14px;
   overflow: auto;
-  border-top: 1px solid #292934;
-  color: #c8c8dc;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.78rem;
+  border-top: 1px solid var(--color-tom-292934);
+  color: var(--color-tom-c8c8dc);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-0-78rem);
   line-height: 1.6;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -155,20 +155,20 @@
   display: flex;
   justify-content: flex-end;
   padding: 16px 22px;
-  border-top: 1px solid #292934;
-  background: #0d0d13;
+  border-top: 1px solid var(--color-tom-292934);
+  background: var(--color-tom-0d0d13);
 }
 
 .confirm {
   min-width: 112px;
   min-height: 40px;
   padding: 10px 18px;
-  border: 1px solid rgba(129, 122, 255, 0.25);
+  border: 1px solid var(--color-rgba-129-122-255-0-25);
   border-radius: 9px;
-  background: #0d00a4;
-  color: #fff;
+  background: var(--color-tom-0d00a4);
+  color: var(--color-tom-fff);
   font: inherit;
-  font-size: 0.86rem;
+  font-size: var(--font-size-0-86rem);
   font-weight: 700;
   cursor: pointer;
   transition:
@@ -177,7 +177,7 @@
 }
 
 .confirm:hover {
-  background: #2114c7;
+  background: var(--color-tom-2114c7);
   transform: translateY(-1px);
 }
 
@@ -222,7 +222,7 @@
   }
 
   .header h2 {
-    font-size: 1rem;
+    font-size: var(--font-size-1rem);
   }
 
   .body {

@@ -6,8 +6,8 @@
   min-height: 100vh;
   display: grid;
   grid-template-columns: 260px minmax(0, 1fr);
-  background: var(--color-bg, #08080d);
-  color: var(--color-text, #f5f5f7);
+  background: var(--color-bg, var(--color-tom-08080d));
+  color: var(--color-text, var(--color-tom-f5f5f7));
 }
 
 /* ---------- Sidebar ---------- */
@@ -22,8 +22,8 @@
   box-sizing: border-box;
   padding: 26px 18px 20px;
   overflow-y: auto;
-  border-right: 1px solid var(--color-border, #262631);
-  background: #0c0c13;
+  border-right: 1px solid var(--color-border, var(--color-tom-262631));
+  background: var(--color-tom-0c0c13);
 }
 
 .logo {
@@ -32,8 +32,8 @@
 
 .logo h1 {
   margin: 0;
-  color: #fff;
-  font-size: 1.9rem;
+  color: var(--color-tom-fff);
+  font-size: var(--font-size-1-9rem);
   font-weight: 850;
   line-height: 1.1;
   letter-spacing: -0.075em;
@@ -41,8 +41,8 @@
 
 .logo p {
   margin: 7px 0 28px;
-  color: var(--color-muted, #9696aa);
-  font-size: 0.82rem;
+  color: var(--color-muted, var(--color-tom-9696aa));
+  font-size: var(--font-size-0-82rem);
   line-height: 1.5;
 }
 
@@ -51,12 +51,12 @@
 .academia {
   margin-bottom: 26px;
   padding: 14px;
-  border: 1px solid rgba(81, 70, 255, 0.2);
+  border: 1px solid var(--color-rgba-81-70-255-0-2);
   border-radius: 12px;
   background: linear-gradient(
     135deg,
-    rgba(13, 0, 164, 0.16),
-    rgba(13, 0, 164, 0.045)
+    var(--color-rgba-13-0-164-0-16),
+    var(--color-rgba-13-0-164-0-045)
   );
 }
 
@@ -67,16 +67,16 @@
 }
 
 .academia strong {
-  color: #f4f4ff;
-  font-size: 0.9rem;
+  color: var(--color-tom-f4f4ff);
+  font-size: var(--font-size-0-9rem);
   font-weight: 700;
   line-height: 1.45;
 }
 
 .academia span {
   margin-top: 5px;
-  color: var(--color-muted, #9696aa);
-  font-size: 0.8rem;
+  color: var(--color-muted, var(--color-tom-9696aa));
+  font-size: var(--font-size-0-8rem);
   line-height: 1.5;
 }
 
@@ -97,8 +97,8 @@
   padding: 11px 13px;
   border: 1px solid transparent;
   border-radius: 9px;
-  color: #b9b9ca;
-  font-size: 0.88rem;
+  color: var(--color-tom-b9b9ca);
+  font-size: var(--font-size-0-88rem);
   font-weight: 600;
   line-height: 1.4;
   text-decoration: none;
@@ -110,21 +110,21 @@
 }
 
 .link:hover {
-  border-color: rgba(255, 255, 255, 0.055);
-  background: rgba(255, 255, 255, 0.045);
-  color: #fff;
+  border-color: var(--color-rgba-255-255-255-0-055);
+  background: var(--color-rgba-255-255-255-0-045);
+  color: var(--color-tom-fff);
 }
 
 .link:focus-visible,
 .logout:focus-visible {
-  outline: 2px solid #817aff;
+  outline: 2px solid var(--color-tom-817aff);
   outline-offset: 3px;
 }
 
 .active {
-  border-color: rgba(112, 104, 255, 0.2);
-  background: rgba(13, 0, 164, 0.24);
-  color: #fff;
+  border-color: var(--color-rgba-112-104-255-0-2);
+  background: var(--color-rgba-13-0-164-0-24);
+  color: var(--color-tom-fff);
 }
 
 .active::before {
@@ -134,7 +134,7 @@
   left: -1px;
   width: 3px;
   border-radius: 0 4px 4px 0;
-  background: #7168ff;
+  background: var(--color-tom-7168ff);
   content: "";
 }
 
@@ -146,12 +146,12 @@
   box-sizing: border-box;
   margin-top: auto;
   padding: 11px 13px;
-  border: 1px solid #30303d;
+  border: 1px solid var(--color-tom-30303d);
   border-radius: 9px;
   background: transparent;
-  color: #c5c5d4;
+  color: var(--color-tom-c5c5d4);
   font: inherit;
-  font-size: 0.87rem;
+  font-size: var(--font-size-0-87rem);
   font-weight: 650;
   text-align: left;
   cursor: pointer;
@@ -162,9 +162,9 @@
 }
 
 .logout:hover {
-  border-color: rgba(255, 100, 115, 0.35);
-  background: rgba(255, 80, 95, 0.07);
-  color: #ff929b;
+  border-color: var(--color-rgba-255-100-115-0-35);
+  background: var(--color-rgba-255-80-95-0-07);
+  color: var(--color-tom-ff929b);
 }
 
 /* ---------- Conteúdo principal ---------- */
@@ -190,8 +190,8 @@
 
 .topbar p {
   margin: 5px 0 0;
-  color: var(--color-muted, #9696aa);
-  font-size: 0.9rem;
+  color: var(--color-muted, var(--color-tom-9696aa));
+  font-size: var(--font-size-0-9rem);
   line-height: 1.6;
 }
 
@@ -223,7 +223,7 @@
     padding: 18px 20px;
     overflow: visible;
     border-right: 0;
-    border-bottom: 1px solid var(--color-border, #262631);
+    border-bottom: 1px solid var(--color-border, var(--color-tom-262631));
   }
 
   .logo {
@@ -231,7 +231,7 @@
   }
 
   .logo h1 {
-    font-size: 1.7rem;
+    font-size: var(--font-size-1-7rem);
   }
 
   .logo p {

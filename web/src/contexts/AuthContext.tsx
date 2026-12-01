@@ -16,7 +16,11 @@ interface AuthContextData {
 
 const AuthContext = createContext<AuthContextData | null>(null);
 
-export function AuthProvider({ children }: { children: ReactNode }) {
+interface AuthProviderProps {
+  children: ReactNode;
+}
+
+export function AuthProvider({ children }: AuthProviderProps) {
   const [usuario, setUsuario] = useState<UsuarioLogado | null>(null);
   const [usuarioFirebase, setUsuarioFirebase] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
